@@ -1,0 +1,472 @@
+﻿@{
+    ViewData["Title"] = "TACBOARD";
+}
+
+<div class="tb-app">
+    <!-- Top Bar: Minimalist Industrial Chrome -->
+    <header class="tb-topbar">
+        <div class="tb-brand">
+            <svg class="tb-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="1.5" />
+                <line x1="12" y1="3" x2="12" y2="8" />
+                <line x1="12" y1="16" x2="12" y2="21" />
+                <line x1="3" y1="12" x2="8" y2="12" />
+                <line x1="16" y1="12" x2="21" y2="12" />
+                <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="tb-brand-name">TACBOARD</span>
+            <span class="tb-brand-div">/</span>
+            <span class="tb-brand-game">CS2</span>
+        </div>
+
+        <div class="tb-doc-bar">
+            <input id="tacticTitleInput" class="tb-title-input" type="text" placeholder="戰術名稱" spellcheck="false" />
+
+            <div class="tb-seg" role="group" aria-label="陣營">
+                <button id="btnSideT" class="tb-seg-btn seg-t active" type="button">T</button>
+                <button id="btnSideCT" class="tb-seg-btn seg-ct" type="button">CT</button>
+            </div>
+
+            <select id="roundTypeSelect" class="tb-select-inline" title="回合類型">
+                <option value="Full Buy">Full Buy</option>
+                <option value="Pistol">Pistol</option>
+                <option value="Force Buy">Force Buy</option>
+                <option value="Eco">Eco</option>
+                <option value="Anti-Eco">Anti-Eco</option>
+            </select>
+
+            <select id="siteSelect" class="tb-select-inline" title="目標區域">
+                <option value="A">A Site</option>
+                <option value="B">B Site</option>
+                <option value="Mid">Mid</option>
+                <option value="Split">Split</option>
+                <option value="Default">Default</option>
+            </select>
+        </div>
+
+        <div class="tb-actions">
+            <span id="saveStatusBadge" class="tb-sync-state saved">
+                <i class="sync-dot"></i>
+                <span id="saveStatusText">已儲存</span>
+            </span>
+
+            <button id="btnSaveTactic" class="tb-btn tb-btn-primary" type="button" title="儲存 (Ctrl+S)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2.5h8.2L13.5 4.8V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5Z"/><path d="M5.5 2.5v3.5h5V2.5"/><path d="M5 13.5v-4h6v4"/></svg>
+                <span>儲存</span>
+            </button>
+
+            <div class="tb-btn-group">
+                <button id="btnExportPng" class="tb-icon-btn" type="button" title="匯出 PNG 圖檔">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.2"/><circle cx="6" cy="6.8" r="1.1"/><path d="m2.5 11.5 3.3-3 2.4 2.2 2.2-2 3.1 2.8"/></svg>
+                </button>
+                <button id="btnExportJson" class="tb-icon-btn" type="button" title="匯出 JSON 備份">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.5v7.5m0 0-2.8-2.8M8 10l2.8-2.8"/><path d="M2.5 11.5v1.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5v-1.5"/></svg>
+                </button>
+                <label class="tb-icon-btn" title="匯入 JSON">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 10V2.5m0 0L5.2 5.3M8 2.5l2.8 2.8"/><path d="M2.5 11.5v1.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5v-1.5"/></svg>
+                    <input id="importJsonInput" type="file" accept=".json" hidden />
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Map Bar: HLTV / FACEIT Underline Tabs -->
+    <nav class="tb-mapbar" aria-label="地圖選擇">
+        <button id="btnTogglePlaybook" class="tb-drawer-btn active" type="button" title="展開/收合戰術庫">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="12" height="11" rx="1.2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
+            <span>戰術庫</span>
+            <span id="playbookCount" class="tb-count-chip">0</span>
+        </button>
+
+        <span class="tb-vsep"></span>
+        <span class="tb-pool-label">ACTIVE</span>
+        <div id="mapQuickBar" class="tb-map-tabs"></div>
+
+        <span class="tb-vsep"></span>
+        <span class="tb-pool-label muted">RESERVE</span>
+        <div id="mapReserveBar" class="tb-map-tabs"></div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <div id="workspaceGrid" class="tb-workspace">
+        <!-- 1. Left Dock: Playbook Library (Collapsible) -->
+        <aside id="playbookDrawer" class="tb-playbook">
+            <div class="tb-pb-head">
+                <div class="tb-search-wrap">
+                    <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7.2" cy="7.2" r="4.5"/><path d="m10.7 10.7 2.8 2.8"/></svg>
+                    <input id="searchPlaybookInput" class="tb-search-input" type="search" placeholder="篩選戰術..." />
+                </div>
+                <button id="btnNewTactic" class="tb-btn tb-btn-subtle tb-btn-icon-only" type="button" title="新增戰術">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg>
+                </button>
+            </div>
+
+            <div class="tb-pb-filters">
+                <select id="filterMapSelect" class="tb-select-sm"></select>
+                <select id="filterSideSelect" class="tb-select-sm">
+                    <option value="all">全部陣營</option>
+                    <option value="T">T 方</option>
+                    <option value="CT">CT 方</option>
+                </select>
+            </div>
+
+            <div id="playbookList" class="tb-pb-list"></div>
+        </aside>
+
+        <!-- 2. Vertical Tool Rail (48px Figma/Skybox style) -->
+        <aside class="tb-rail" aria-label="繪圖工具列">
+            <div class="rail-group">
+                <button class="rail-btn tool-btn active" data-tool="select" type="button" title="選取 / 移動 (V) · 拖曳白點旋轉視角">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 3l4.2 12 1.8-4.5L14.5 8.7 4 3Z"/></svg>
+                    <span class="hk">V</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="pan" type="button" title="平移畫布 (Space)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.5v13M2.5 9h13M9 2.5 7 4.5M9 2.5l2 2M9 15.5l-2-2M9 15.5l2-2M2.5 9l2-2M2.5 9l2 2M15.5 9l-2-2M15.5 9l-2 2"/></svg>
+                </button>
+            </div>
+
+            <div class="rail-sep"></div>
+
+            <div class="rail-group">
+                <button class="rail-btn tool-btn rail-t" data-tool="player-t" type="button" title="放置 T 隊員 (1) · 拖曳設定視角">
+                    <span class="rail-token t">T</span>
+                    <span class="hk">1</span>
+                </button>
+                <button class="rail-btn tool-btn rail-ct" data-tool="player-ct" type="button" title="放置 CT 隊員 (2) · 拖曳設定視角">
+                    <span class="rail-token ct">CT</span>
+                    <span class="hk">2</span>
+                </button>
+            </div>
+
+            <div class="rail-sep"></div>
+
+            <div class="rail-group">
+                <button class="rail-btn tool-btn" data-tool="smoke" type="button" title="煙霧彈 (S) · 拖曳畫拋物線">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 13.5h7.2a3.3 3.3 0 0 0 .4-6.5A4.2 4.2 0 0 0 5.1 6.4a3.4 3.4 0 0 0 .4 7.1Z"/></svg>
+                    <span class="hk">S</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="flash" type="button" title="閃光彈 (F) · 拖曳畫拋物線">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.2v2.3M9 13.5v2.3M2.2 9h2.3M13.5 9h2.3M4.2 4.2l1.6 1.6M12.2 12.2l1.6 1.6M13.8 4.2l-1.6 1.6M5.8 12.2l-1.6 1.6"/><circle cx="9" cy="9" r="2.2"/></svg>
+                    <span class="hk">F</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="molotov" type="button" title="燃燒彈 (M) · 拖曳畫拋物線">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.4 2.6c.4 2.5-2.6 3.7-2.6 6.5a3.7 3.7 0 0 0 7.4 0c0-2.6-2-4.6-2.8-5.4-.1 1.4-.9 2-1.6 2.1.6-1.2.4-2.4-.4-3.2Z"/></svg>
+                    <span class="hk">M</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="he" type="button" title="高爆手雷 (H) · 拖曳畫拋物線">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="6" height="8.5" rx="3"/><path d="M7.5 6V4h3v2M10.5 4h2l1 1.5"/></svg>
+                    <span class="hk">H</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="c4" type="button" title="C4 下包點 (C)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="12" height="8" rx="1"/><rect x="5.5" y="7.2" width="3.5" height="2.4"/><circle cx="12" cy="8.4" r="0.8" fill="currentColor"/><path d="M6 5V3.5h6V5"/></svg>
+                    <span class="hk">C</span>
+                </button>
+            </div>
+
+            <div class="rail-sep"></div>
+
+            <div class="rail-group">
+                <button class="rail-btn tool-btn" data-tool="arrow" type="button" title="進攻箭頭 (A)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 14.5 14 4m0 0H7.5M14 4v6.5"/></svg>
+                    <span class="hk">A</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="dashed" type="button" title="架槍視線 (L)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5"><line x1="3" y1="14.5" x2="15" y2="3.5"/></svg>
+                    <span class="hk">L</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="pen" type="button" title="自由手繪 (P)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.2 14.8 6 14l8.3-8.3-2-2L4 12l-.8 2.8Z"/></svg>
+                    <span class="hk">P</span>
+                </button>
+                <button class="rail-btn tool-btn" data-tool="text" type="button" title="文字標記 (T)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4.5h10M9 4.5v9.5M6.8 14h4.4"/></svg>
+                    <span class="hk">T</span>
+                </button>
+                <button class="rail-btn tool-btn rail-danger" data-tool="eraser" type="button" title="橡皮擦 (E)">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m10.8 4.2 3.8 3.8-6 6H5.2l-2-2 7.6-7.8Z"/><line x1="8.5" y1="14" x2="15" y2="14"/></svg>
+                    <span class="hk">E</span>
+                </button>
+            </div>
+
+            <div class="rail-sep"></div>
+
+            <!-- Compact Vertical Color Swatches -->
+            <div id="colorSwatches" class="rail-swatches"></div>
+        </aside>
+
+        <!-- 3. Center Tactical Viewport + Timeline -->
+        <main class="tb-stage-col">
+            <div class="tb-canvas-wrap">
+                <canvas id="tacticalCanvas"></canvas>
+
+                <!-- Minimal Top-Left Map & Floor Readout -->
+                <div class="stage-hud-tl">
+                    <span id="hudMapBadge" class="hud-map-label">MIRAGE</span>
+                    <div id="hudFloorSwitch" class="hud-floor-seg hidden">
+                        <button id="btnFloorUpper" class="floor-btn active" type="button">UPPER</button>
+                        <button id="btnFloorLower" class="floor-btn" type="button">LOWER</button>
+                    </div>
+                    <button id="btnToggleLineupsHud" class="hud-lineup-toggle" type="button" title="在雷達顯示 2026 B站實戰道具點位">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/><line x1="8" y1="1" x2="8" y2="3.5"/><line x1="8" y1="12.5" x2="8" y2="15"/><line x1="1" y1="8" x2="3.5" y2="8"/><line x1="12.5" y1="8" x2="15" y2="8"/></svg>
+                        <span>2026 道具點位</span>
+                        <span id="hudLineupCount" class="hud-lcnt">0</span>
+                    </button>
+                </div>
+
+                <!-- Minimal Top-Right Canvas Actions -->
+                <div class="stage-hud-tr">
+                    <button id="btnUndo" class="hud-btn" type="button" title="復原 (Ctrl+Z)" disabled>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6.5h6.2a3.3 3.3 0 1 1 0 6.5H6"/><path d="M6 4 3.5 6.5 6 9"/></svg>
+                    </button>
+                    <button id="btnRedo" class="hud-btn" type="button" title="重做 (Ctrl+Y)" disabled>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.5 6.5H6.3a3.3 3.3 0 1 0 0 6.5H10"/><path d="M10 4l2.5 2.5L10 9"/></svg>
+                    </button>
+                    <span class="hud-sep"></span>
+                    <button id="btnZoomOut" class="hud-btn" type="button" title="縮小">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3.5" y1="8" x2="12.5" y2="8"/></svg>
+                    </button>
+                    <span id="hudZoom" class="hud-zoom">100%</span>
+                    <button id="btnZoomIn" class="hud-btn" type="button" title="放大">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="8" y1="3.5" x2="8" y2="12.5"/><line x1="3.5" y1="8" x2="12.5" y2="8"/></svg>
+                    </button>
+                    <button id="btnResetView" class="hud-btn" type="button" title="重置視野 (R)">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3"/></svg>
+                    </button>
+                    <span class="hud-sep"></span>
+                    <button id="btnClearPhase" class="hud-btn danger" type="button" title="清空目前階段">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>
+                    </button>
+                </div>
+
+                <!-- Subtle Bottom-Left Coords & Mode Status -->
+                <div class="stage-hud-bl">
+                    <span id="hudCoords" class="hud-coord">500, 500</span>
+                    <span class="hud-dot-sep">·</span>
+                    <span id="hudToolHint" class="hud-mode-text">選取</span>
+                </div>
+            </div>
+
+            <!-- Compact Bottom Timeline Bar -->
+            <section class="tb-timeline">
+                <div class="tl-row-top">
+                    <button id="btnPlayTimeline" class="tb-play-btn" type="button" title="播放多階段推演動畫">
+                        <svg id="playBtnIcon" viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.2 11.8 7l-8.3 4.8V2.2Z"/></svg>
+                        <span id="playBtnLabel">推演</span>
+                    </button>
+
+                    <div id="phasesTabs" class="tl-phases"></div>
+
+                    <button id="btnAddPhase" class="tl-add-btn" type="button" title="新增時間階段">
+                        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 2.5v9M2.5 7h9"/></svg>
+                    </button>
+
+                    <div class="tl-clock-box" title="回合倒數時間">
+                        <input id="phaseClockInput" type="text" value="1:45" maxlength="5" />
+                    </div>
+                </div>
+
+                <div class="tl-row-desc">
+                    <input id="phaseDescInput" class="tl-desc-input" type="text" placeholder="階段指令備註（點擊輸入此時間節點執行重點）" />
+                </div>
+            </section>
+        </main>
+
+        <!-- 4. Right Inspector: Clean 3-Tab Panel -->
+        <aside class="tb-inspector">
+            <div class="insp-tabs insp-tabs-3">
+                <button class="insp-tab-btn active" data-itab="roster" type="button">陣容</button>
+                <button class="insp-tab-btn" data-itab="lineups" type="button">2026 道具</button>
+                <button class="insp-tab-btn" data-itab="notes" type="button">筆記與圖層</button>
+            </div>
+
+            <!-- Inspector Tab 1: Roster + Utility Tally + Selection -->
+            <div id="itabRoster" class="insp-scroll">
+                <div class="insp-block">
+                    <div class="block-head">
+                        <span>本階段道具</span>
+                        <span class="head-sub">UTILITY</span>
+                    </div>
+                    <div class="util-strip">
+                        <div class="util-cell"><i class="u-dot smoke"></i><span>煙霧</span><b id="cntSmoke">0</b></div>
+                        <div class="util-cell"><i class="u-dot flash"></i><span>閃光</span><b id="cntFlash">0</b></div>
+                        <div class="util-cell"><i class="u-dot molo"></i><span>燃燒</span><b id="cntMolotov">0</b></div>
+                        <div class="util-cell"><i class="u-dot he"></i><span>手雷</span><b id="cntHe">0</b></div>
+                    </div>
+                </div>
+
+                <div id="selectionSection" class="insp-block hidden">
+                    <div class="block-head">
+                        <span>選取物件</span>
+                        <span class="head-sub">SELECTED</span>
+                    </div>
+                    <div id="selectionInspector" class="sel-card"></div>
+                </div>
+
+                <div class="insp-block">
+                    <div class="block-head">
+                        <span>5 人分工</span>
+                        <span class="head-sub">ROSTER</span>
+                    </div>
+                    <div id="rosterList" class="roster-stack"></div>
+                </div>
+            </div>
+
+            <!-- Inspector Tab 2: 2026 Bilibili Utility Lineups -->
+            <div id="itabLineups" class="insp-scroll hidden">
+                <div class="lineup-filter-bar">
+                    <div class="lf-type-group" role="group" aria-label="道具篩選">
+                        <button class="lf-btn active" data-ltype="all" type="button">全部</button>
+                        <button class="lf-btn" data-ltype="smoke" type="button">煙</button>
+                        <button class="lf-btn" data-ltype="flash" type="button">閃</button>
+                        <button class="lf-btn" data-ltype="molotov" type="button">火</button>
+                        <button class="lf-btn" data-ltype="he" type="button">雷</button>
+                    </div>
+                    <select id="lineupSideFilter" class="tb-select-sm">
+                        <option value="all">T+CT</option>
+                        <option value="T">T 方</option>
+                        <option value="CT">CT 方</option>
+                    </select>
+                </div>
+
+                <label class="chk-row lineup-pin-chk">
+                    <input id="chkShowLineupPins" type="checkbox" />
+                    <span>在雷達圖疊加點位標記（點擊看瞄點）</span>
+                </label>
+
+                <div id="lineupsList" class="lineup-stack"></div>
+            </div>
+
+            <!-- Inspector Tab 3: Strategy Notes + Layer Settings -->
+            <div id="itabNotes" class="insp-scroll hidden">
+                <div class="insp-block">
+                    <div class="block-head">
+                        <span>戰術細節</span>
+                        <span class="head-sub">BRIEFING</span>
+                    </div>
+                    <textarea id="tacticNotesInput" class="tb-textarea" rows="10" placeholder="記錄關鍵道具站位、進點時機、反清對策..."></textarea>
+                </div>
+
+                <div class="insp-block">
+                    <div class="block-head">
+                        <span>顯示圖層</span>
+                        <span class="head-sub">LAYERS</span>
+                    </div>
+                    <div class="layer-list">
+                        <label class="chk-row"><input id="chkCallouts" type="checkbox" checked /><span>地圖報點（中 / 英）</span></label>
+                        <label class="chk-row"><input id="chkTrajectories" type="checkbox" checked /><span>道具投擲拋物線</span></label>
+                        <label class="chk-row"><input id="chkFov" type="checkbox" checked /><span>隊員架槍視角錐</span></label>
+                        <label class="chk-row"><input id="chkGrid" type="checkbox" checked /><span>座標參考格線</span></label>
+                    </div>
+                </div>
+
+                <div class="insp-block">
+                    <div class="block-head">
+                        <span>自訂底圖</span>
+                        <span class="head-sub">CUSTOM RADAR</span>
+                    </div>
+                    <div class="radar-row">
+                        <label class="tb-btn tb-btn-subtle tb-btn-full">
+                            <span>匯入本地雷達圖片</span>
+                            <input id="radarFileInput" type="file" accept="image/*" hidden />
+                        </label>
+                        <button id="btnClearRadar" class="tb-btn tb-btn-danger hidden" type="button">還原</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- 1080P Aimpoint & 2026 Bilibili Lineup Viewer Modal -->
+<div id="lineupModal" class="tb-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+    <div class="tb-modal">
+        <div class="lm-header">
+            <div class="lm-title-group">
+                <span id="lmSideBadge" class="lm-badge-side t">T</span>
+                <span id="lmTypeBadge" class="lm-badge-type">SMOKE</span>
+                <h2 id="lmTitle" class="lm-title"></h2>
+            </div>
+            <div class="lm-meta-right">
+                <span id="lmAuthorDate" class="lm-author"></span>
+                <button id="btnCloseLineupModal" class="lm-close-btn" type="button" title="關閉 (Esc)">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="lm-mode-bar">
+            <div class="lm-tabs">
+                <button class="lm-tab" data-lmode="pos" type="button">1 站位 POS</button>
+                <button class="lm-tab active" data-lmode="aim" type="button">2 瞄點 AIM</button>
+                <button class="lm-tab" data-lmode="res" type="button">3 落點 RES</button>
+                <button id="btnLmTabVideo" class="lm-tab" data-lmode="video" type="button">B 站原片</button>
+            </div>
+            <div id="lmPhotoTools" class="lm-frame-tools">
+                <button id="btnAimZoom" class="tb-btn tb-btn-subtle" type="button">2.5x 放大鏡</button>
+                <label class="tb-btn tb-btn-subtle" title="上傳或直接按 Ctrl+V 貼上此頁面的 1080P 截圖">
+                    <span>貼上 / 上傳截圖</span>
+                    <input id="lmCustomImgInput" type="file" accept="image/*" hidden />
+                </label>
+            </div>
+        </div>
+
+        <!-- Mode A: Native 1080p Photo Viewer with Cursor-Tracking 2.5x Magnifier -->
+        <div id="lmPhotoStage" class="lm-media-stage">
+            <div id="lmPhotoWrap" class="lm-photo-viewer">
+                <img id="lmPhotoImg" src="" alt="CS2 Lineup Screenshot" />
+                <div id="lmPhotoEmpty" class="lm-photo-empty hidden">
+                    <div class="lpe-title">此 2026 點位尚未附帶靜態截圖</div>
+                    <div class="lpe-sub">可先切到「B 站原片」或點右下角去 B 站看 1080P 原畫；在遊戲或 B 站截圖後，直接在此按 <kbd>Ctrl+V</kbd> 即可永久存為本地高清圖。</div>
+                </div>
+                <div id="lmPhotoLoading" class="lm-status-overlay hidden">載入 1080P 實拍圖中...</div>
+            </div>
+            <div class="lm-step-strip">
+                <button class="lm-step-pill" data-lmode="pos" type="button"><strong>1</strong> 站位 POS</button>
+                <button class="lm-step-pill active" data-lmode="aim" type="button"><strong>2</strong> 準星瞄點 AIM</button>
+                <button class="lm-step-pill" data-lmode="res" type="button"><strong>3</strong> 煙霧落點 RES</button>
+                <span class="lm-step-hint">點擊圖片開啟 2.5x 滑鼠放大鏡 · 鍵盤 ← → 切換步驟</span>
+            </div>
+        </div>
+
+        <!-- Mode B: Bilibili Embed + Direct 1080P Link -->
+        <div id="lmVideoStage" class="lm-media-stage hidden">
+            <div class="lm-iframe-wrap">
+                <iframe id="lmBiliIframe" src="" scrolling="no" frameborder="0" allowfullscreen="true" referrerpolicy="no-referrer"></iframe>
+            </div>
+            <div class="lm-bili-note">B 站外嵌播放器預設限制 360p，如需看最高 1080P 原畫請點右下角「在 B 站看 1080P 原畫」。</div>
+        </div>
+
+        <!-- Tactical Stand / Throw / Aimpoint Notes -->
+        <div class="lm-info-grid">
+            <div class="lm-info-cell">
+                <span class="lm-lbl">站位</span>
+                <span id="lmStand" class="lm-val"></span>
+            </div>
+            <div class="lm-info-cell">
+                <span class="lm-lbl">投擲手法</span>
+                <span id="lmThrowType" class="lm-val mono"></span>
+            </div>
+            <div class="lm-info-cell wide">
+                <span class="lm-lbl">瞄點與細節</span>
+                <span id="lmAimNote" class="lm-val"></span>
+            </div>
+        </div>
+
+        <div class="lm-footer">
+            <div id="lmVideoTitle" class="lm-src-title"></div>
+            <div class="lm-footer-btns">
+                <a id="lmBiliLink" class="tb-btn tb-btn-subtle" href="#" target="_blank" rel="noopener noreferrer">在 B 站看 1080P 原畫</a>
+                <button id="btnApplyLineup" class="tb-btn tb-btn-primary" type="button">加入目前戰術階段</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toastContainer" class="tb-toasts"></div>
+
+@section Scripts {
+    <script src="~/js/cs2-maps.js" asp-append-version="true"></script>
+    <script src="~/js/cs2-lineups.js" asp-append-version="true"></script>
+    <script src="~/js/tactical-board.js" asp-append-version="true"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+App_Data/lineup_custom.json
+WebApplication1/wwwroot/images/custom-lineups/
+

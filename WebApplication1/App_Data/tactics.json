@@ -1,0 +1,1632 @@
+[
+  {
+    "id": "mir-a-exec",
+    "title": "Mirage A\u9EDE\u7D93\u5178\u4E09\u7159\u7206\u5F48",
+    "mapId": "mirage",
+    "side": "T",
+    "roundType": "Full Buy",
+    "site": "A",
+    "tags": [
+      "A\u7206\u5F48",
+      "\u4E09\u7159",
+      "\u6A19\u6E96\u9AD4\u7CFB"
+    ],
+    "notes": "\u3010\u57F7\u884C\u91CD\u9EDE\u3011\n1. 1:40 \u524D\u5148\u63A7\u4E0BA1\u659C\u5761\u9632CT\u524D\u58D3\uFF0C5\u865F\u5728\u4E2D\u8DEF\u4E1F\u5C0F\u9ED1\u5C4B\u5E72\u64FE\u7159\u5438\u5F15\u56DE\u9632\u3002\n2. 0:55 \u6E96\u6642\u6295\u64F2\u300C\u552E\u7968\u4EAD/\u8B66\u5BB6\u7159\u3001\u8DF3\u53F0\u7159\u3001VIP\u593E\u5C64\u7159\u300D\uFF0C\u843D\u5730\u524D1\u79D2\u7531Support\u4E1F\u71C8\u7BB1\u77AC\u7206\u9583\u3002\n3. Entry \u8CBC\u4FC4\u7F85\u65AF\u65B9\u584A(Tetris)\u76F4\u885D\u706B\u7BB1\u6E05\u6B7B\u9EDE\uFF0CA2\u968A\u53CB\u540C\u6B65\u62C9\u51FA\u88DC\u69CD\u9577\u7BB1\u3002\n4. \u4E0B\u5305\u9078\u64C7\u300C\u706B\u7BB1(Default/Triple)\u300D\uFF0C\u5F62\u6210 A1 \u002B A2 \u002B \u62F1\u9580\u4E09\u7DDA\u4EA4\u53C9\u5B88\u5305\u3002",
+    "roster": [
+      {
+        "slot": 1,
+        "color": "#facc15",
+        "name": "P1 (\u9EC3)",
+        "role": "Entry",
+        "weapon": "AK-47",
+        "task": "A1\u7B2C\u4E00\u8EAB\u4F4D\u6436\u51FA\u4FC4\u7F85\u65AF\u65B9\u584A\uFF0C\u6E05\u4E09\u660E\u6CBB\u8207\u706B\u7BB1\u6B7B\u9EDE"
+      },
+      {
+        "slot": 2,
+        "color": "#a855f7",
+        "name": "P2 (\u7D2B)",
+        "role": "Support",
+        "weapon": "AK-47",
+        "task": "\u4E1F\u552E\u7968\u4EAD\u8B66\u5BB6\u7159 \u002B \u71C8\u7BB1\u77AC\u7206\u9583\uFF0C\u96A8\u5373\u7B2C\u4E8C\u8EAB\u4F4D\u88DC\u69CD"
+      },
+      {
+        "slot": 3,
+        "color": "#22c55e",
+        "name": "P3 (\u7DA0)",
+        "role": "IGL",
+        "weapon": "AK-47",
+        "task": "\u4E1F\u8DF3\u53F0\u7159 \u002B \u4E09\u660E\u6CBB\u706B\uFF0C\u5E36\u5305\u9032\u9EDE\u4E0BTriple\u5305"
+      },
+      {
+        "slot": 4,
+        "color": "#38bdf8",
+        "name": "P4 (\u85CD)",
+        "role": "AWPer",
+        "weapon": "AWP",
+        "task": "A2(Palace)\u540C\u6B65\u62C9\u69CD\u7DDA\uFF0C\u67B6\u8B66\u5BB6\u7159\u908A\u7DE3\u8207CT\u56DE\u9632"
+      },
+      {
+        "slot": 5,
+        "color": "#f97316",
+        "name": "P5 (\u6A58)",
+        "role": "Lurker",
+        "weapon": "Galil AR",
+        "task": "\u524D\u671F\u4E2D\u8DEF\u727D\u5236\uFF0C\u7206\u5F48\u5F8C\u5F9E\u62F1\u9580(Connector)\u5077\u5074\u8EAB"
+      }
+    ],
+    "phases": [
+      {
+        "id": "m-p1",
+        "name": "1. \u63A7A1\u8207\u9810\u8A2D\u96C6\u7D50",
+        "clock": "1:40",
+        "description": "\u63A7\u5236A1\u8207A2\u4E8C\u6A13\u5165\u53E3\uFF0C5\u865F\u4E2D\u8DEF\u7D66\u5C0F\u9ED1\u5C4B\u58D3\u529B",
+        "players": [
+          {
+            "id": "mp1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 685,
+            "y": 645,
+            "angle": -175,
+            "showFov": true
+          },
+          {
+            "id": "mp1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 770,
+            "y": 635,
+            "angle": -155,
+            "showFov": true
+          },
+          {
+            "id": "mp1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 755,
+            "y": 680,
+            "angle": -160,
+            "showFov": true
+          },
+          {
+            "id": "mp1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 740,
+            "y": 765,
+            "angle": 180,
+            "showFov": true
+          },
+          {
+            "id": "mp1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 695,
+            "y": 455,
+            "angle": 175,
+            "showFov": true
+          },
+          {
+            "id": "mp1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 495,
+            "y": 750,
+            "angle": -10,
+            "showFov": true
+          },
+          {
+            "id": "mp1-c2",
+            "side": "CT",
+            "slot": 2,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 530,
+            "y": 610,
+            "angle": 30,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "mu1-1",
+            "type": "smoke",
+            "fromX": 825,
+            "fromY": 395,
+            "toX": 435,
+            "toY": 445,
+            "color": "#f97316",
+            "label": "\u5C0F\u9ED1\u5C4B\u7159",
+            "hasTrajectory": true
+          }
+        ],
+        "drawings": [
+          {
+            "id": "md1-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3,
+            "points": [
+              {
+                "x": 685,
+                "y": 645
+              },
+              {
+                "x": 605,
+                "y": 645
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "md1-2",
+            "type": "arrow",
+            "color": "#38bdf8",
+            "width": 3,
+            "points": [
+              {
+                "x": 740,
+                "y": 765
+              },
+              {
+                "x": 645,
+                "y": 755
+              }
+            ],
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "m-p2",
+        "name": "2. \u4E09\u7159\u5C01\u9396\u8207\u6E05\u4E09\u660E\u6CBB",
+        "clock": "0:55",
+        "description": "\u540C\u6B65\u6295\u64F2\u8B66\u5BB6\u7159\u3001\u8DF3\u53F0\u7159\u3001VIP\u593E\u5C64\u7159\uFF0C\u914D\u5408\u4E09\u660E\u6CBB\u706B\u8207\u71C8\u7BB1\u9583",
+        "players": [
+          {
+            "id": "mp1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 620,
+            "y": 645,
+            "angle": 165,
+            "showFov": true
+          },
+          {
+            "id": "mp1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 755,
+            "y": 625,
+            "angle": -145,
+            "showFov": true
+          },
+          {
+            "id": "mp1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 740,
+            "y": 665,
+            "angle": -155,
+            "showFov": true
+          },
+          {
+            "id": "mp1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 655,
+            "y": 760,
+            "angle": -170,
+            "showFov": true
+          },
+          {
+            "id": "mp1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 545,
+            "y": 468,
+            "angle": 115,
+            "showFov": true
+          },
+          {
+            "id": "mp1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 435,
+            "y": 780,
+            "angle": -15,
+            "showFov": true
+          },
+          {
+            "id": "mp1-c2",
+            "side": "CT",
+            "slot": 2,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 485,
+            "y": 605,
+            "angle": 45,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "mu2-1",
+            "type": "smoke",
+            "fromX": 755,
+            "fromY": 625,
+            "toX": 395,
+            "toY": 775,
+            "color": "#a855f7",
+            "label": "\u8B66\u5BB6\u7159 (CT)",
+            "hasTrajectory": true
+          },
+          {
+            "id": "mu2-2",
+            "type": "smoke",
+            "fromX": 740,
+            "fromY": 665,
+            "toX": 535,
+            "toY": 620,
+            "color": "#22c55e",
+            "label": "\u8DF3\u53F0\u7159 (Stairs)",
+            "hasTrajectory": true
+          },
+          {
+            "id": "mu2-3",
+            "type": "smoke",
+            "fromX": 765,
+            "fromY": 650,
+            "toX": 485,
+            "toY": 620,
+            "color": "#facc15",
+            "label": "\u593E\u5C64\u7159 (Jungle)",
+            "hasTrajectory": true
+          },
+          {
+            "id": "mu2-4",
+            "type": "molotov",
+            "fromX": 620,
+            "fromY": 645,
+            "toX": 562,
+            "toY": 662,
+            "color": "#f97316",
+            "label": "\u4E09\u660E\u6CBB\u706B",
+            "hasTrajectory": true
+          },
+          {
+            "id": "mu2-5",
+            "type": "flash",
+            "fromX": 755,
+            "fromY": 625,
+            "toX": 615,
+            "toY": 685,
+            "color": "#a855f7",
+            "label": "\u71C8\u7BB1\u77AC\u7206\u9583",
+            "hasTrajectory": true
+          }
+        ],
+        "drawings": [
+          {
+            "id": "md2-1",
+            "type": "dashed",
+            "color": "#f59e0b",
+            "width": 2.5,
+            "points": [
+              {
+                "x": 655,
+                "y": 760
+              },
+              {
+                "x": 555,
+                "y": 760
+              }
+            ],
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "m-p3",
+        "name": "3. \u96D9\u7DDA\u9032\u9EDE\u8207\u4E0B\u5305\u4EA4\u53C9",
+        "clock": "0:35",
+        "description": "\u6E05\u5B8C\u6B7B\u9EDE\u4E0BTriple\u5305\uFF0C\u8F49\u5B88A1\u3001A2\u8207\u62F1\u9580\u4E09\u7DDA\u4EA4\u53C9\u706B\u529B",
+        "players": [
+          {
+            "id": "mp1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 515,
+            "y": 710,
+            "angle": -165,
+            "showFov": true
+          },
+          {
+            "id": "mp1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 595,
+            "y": 680,
+            "angle": 155,
+            "showFov": true
+          },
+          {
+            "id": "mp1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 540,
+            "y": 755,
+            "angle": 180,
+            "showFov": true
+          },
+          {
+            "id": "mp1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 625,
+            "y": 755,
+            "angle": -165,
+            "showFov": true
+          },
+          {
+            "id": "mp1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 495,
+            "y": 545,
+            "angle": 100,
+            "showFov": true
+          },
+          {
+            "id": "mp1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 325,
+            "y": 735,
+            "angle": 15,
+            "showFov": true
+          },
+          {
+            "id": "mp1-c2",
+            "side": "CT",
+            "slot": 2,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 405,
+            "y": 595,
+            "angle": 40,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "mu3-1",
+            "type": "c4",
+            "fromX": 540,
+            "fromY": 755,
+            "toX": 532,
+            "toY": 762,
+            "color": "#ef4444",
+            "label": "Triple\u5305",
+            "hasTrajectory": false
+          },
+          {
+            "id": "mu3-2",
+            "type": "smoke",
+            "fromX": 595,
+            "fromY": 680,
+            "toX": 395,
+            "toY": 775,
+            "color": "#a855f7",
+            "label": "\u7E8C\u8B66\u5BB6\u7159",
+            "hasTrajectory": false
+          }
+        ],
+        "drawings": [
+          {
+            "id": "md3-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 620,
+                "y": 645
+              },
+              {
+                "x": 515,
+                "y": 710
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "md3-2",
+            "type": "arrow",
+            "color": "#38bdf8",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 670,
+                "y": 760
+              },
+              {
+                "x": 625,
+                "y": 755
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "md3-3",
+            "type": "arrow",
+            "color": "#f97316",
+            "width": 3,
+            "points": [
+              {
+                "x": 495,
+                "y": 475
+              },
+              {
+                "x": 495,
+                "y": 545
+              }
+            ],
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-11-26T17:45:00.277004Z",
+    "createdAt": "2026-11-26T12:00:00.277004Z"
+  },
+  {
+    "id": "cac-mid-a-split",
+    "title": "Cache \u4E2D\u8DEF\u63A7\u767D\u7BB1\u593E\u64CAA\u9EDE",
+    "mapId": "cache",
+    "side": "T",
+    "roundType": "Full Buy",
+    "site": "Split",
+    "tags": [
+      "Season 5",
+      "\u4E2D\u8DEF\u593EA",
+      "\u96D9\u7DDA\u9032\u653B"
+    ],
+    "notes": "\u30102026 Season 5 Cache \u6838\u5FC3\u6230\u8853\u3011\n1. \u958B\u5C40\u8ECA\u5EAB(Garage)\u76F4\u63A5\u4E1F Z \u5B57\u9023\u63A5\u7159\u9727\uFF0C\u963B\u65B7\u4E2D\u8DEF\u5927\u72D9\uFF0C\u4E26\u7528\u71C3\u71D2\u5F48\u6E05\u767D\u7BB1(Whitebox)\u8207\u901A\u98A8\u7BA1(Vent)\u3002\n2. \u4E2D\u8DEF 2 \u4EBA\u62FF\u4E0B\u767D\u7BB1\u5F8C\u76F4\u8F49\u516C\u8DEF(Highway)\uFF0C\u540C\u6B65\u7D66\u53C9\u8ECA(Forklift)\u58D3\u8FEB\u3002\n3. A\u5927\u8207\u9435\u9580(Squeaky)3\u4EBA\u914D\u5408\u7D05\u7BB1\u9583\uFF0BNBK\u71C3\u71D2\u5F48\u540C\u6B65\u7206\u51FA\uFF0C\u56DB\u9762\u593E\u6B7BA\u5305\u9EDECT\u3002",
+    "roster": [
+      {
+        "slot": 1,
+        "color": "#facc15",
+        "name": "P1 (\u9EC3)",
+        "role": "Entry",
+        "weapon": "AK-47",
+        "task": "\u4E2D\u8DEF\u4E3B\u653B\u624B\uFF0C\u6253\u901A\u98A8\u7BA1\u4E26\u6436\u4E0B\u767D\u7BB1\u8F49\u516C\u8DEF"
+      },
+      {
+        "slot": 2,
+        "color": "#a855f7",
+        "name": "P2 (\u7D2B)",
+        "role": "Support",
+        "weapon": "AK-47",
+        "task": "\u8ECA\u5EAB\u4E1FZ\u5B57\u7159 \u002B \u516C\u8DEF\u88DC\u69CD\u8207\u62C9\u9583"
+      },
+      {
+        "slot": 3,
+        "color": "#22c55e",
+        "name": "P3 (\u7DA0)",
+        "role": "IGL",
+        "weapon": "AK-47",
+        "task": "A\u5927\u4E3B\u653B\uFF0C\u4E1F\u53C9\u8ECA\u7159\u4E26\u5E36\u5305\u9032A\u9EDE"
+      },
+      {
+        "slot": 4,
+        "color": "#38bdf8",
+        "name": "P4 (\u85CD)",
+        "role": "AWPer",
+        "weapon": "AWP",
+        "task": "A\u5927\u67B6\u516C\u8DEF\u8207\u7D05\u7BB1\u53CD\u6E05\uFF0C\u9032\u9EDE\u5F8C\u67B6\u8B66\u5BB6\u56DE\u9632"
+      },
+      {
+        "slot": 5,
+        "color": "#f97316",
+        "name": "P5 (\u6A58)",
+        "role": "Lurker",
+        "weapon": "AK-47",
+        "task": "\u958B\u9435\u9580(Squeaky)\u6E05\u6B7B\u9EDE\u8207NBK\uFF0C\u65B7\u5F8C\u9632B\u56DE\u9632"
+      }
+    ],
+    "phases": [
+      {
+        "id": "c-p1",
+        "name": "1. \u8ECA\u5EAB\u5C01Z\u7159\u6436\u4E2D\u8DEF",
+        "clock": "1:42",
+        "description": "\u5C01\u9396Z\u5B57\u72D9\u64CA\u4F4D\uFF0C\u706B\u6E05\u767D\u7BB1\u62FF\u4E0B\u4E2D\u8DEF\u63A7\u5236\u6B0A",
+        "players": [
+          {
+            "id": "cp1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 540,
+            "y": 540,
+            "angle": 175,
+            "showFov": true
+          },
+          {
+            "id": "cp1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 605,
+            "y": 545,
+            "angle": 180,
+            "showFov": true
+          },
+          {
+            "id": "cp1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 485,
+            "y": 365,
+            "angle": -105,
+            "showFov": true
+          },
+          {
+            "id": "cp1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 505,
+            "y": 415,
+            "angle": -95,
+            "showFov": true
+          },
+          {
+            "id": "cp1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 560,
+            "y": 295,
+            "angle": -135,
+            "showFov": true
+          },
+          {
+            "id": "cp1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 300,
+            "y": 520,
+            "angle": 0,
+            "showFov": true
+          },
+          {
+            "id": "cp1-c2",
+            "side": "CT",
+            "slot": 2,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 415,
+            "y": 235,
+            "angle": 75,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "cu1-1",
+            "type": "smoke",
+            "fromX": 605,
+            "fromY": 545,
+            "toX": 295,
+            "toY": 520,
+            "color": "#a855f7",
+            "label": "Z\u5B57\u9023\u63A5\u7159",
+            "hasTrajectory": true
+          },
+          {
+            "id": "cu1-2",
+            "type": "molotov",
+            "fromX": 540,
+            "fromY": 540,
+            "toX": 410,
+            "toY": 580,
+            "color": "#facc15",
+            "label": "\u767D\u7BB1/\u901A\u98A8\u53E3\u706B",
+            "hasTrajectory": true
+          },
+          {
+            "id": "cu1-3",
+            "type": "flash",
+            "fromX": 605,
+            "fromY": 545,
+            "toX": 460,
+            "toY": 515,
+            "color": "#a855f7",
+            "label": "\u4E2D\u8DEF\u904E\u7246\u9583",
+            "hasTrajectory": true
+          }
+        ],
+        "drawings": [
+          {
+            "id": "cd1-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 540,
+                "y": 540
+              },
+              {
+                "x": 435,
+                "y": 515
+              }
+            ],
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "c-p2",
+        "name": "2. \u516C\u8DEF\uFF0BA\u5927\uFF0B\u9435\u9580\u4E09\u7DDA\u593EA",
+        "clock": "0:48",
+        "description": "\u516C\u8DEF\u63A8\u9032\u914D\u5408A\u5927\u8207\u9435\u9580\u540C\u6B65\u7206\u9583\uFF0C\u5305\u593E\u53C9\u8ECA\u8207\u7D05\u7BB1",
+        "players": [
+          {
+            "id": "cp1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 395,
+            "y": 365,
+            "angle": -115,
+            "showFov": true
+          },
+          {
+            "id": "cp1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 425,
+            "y": 450,
+            "angle": -105,
+            "showFov": true
+          },
+          {
+            "id": "cp1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 455,
+            "y": 275,
+            "angle": -170,
+            "showFov": true
+          },
+          {
+            "id": "cp1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 475,
+            "y": 325,
+            "angle": -160,
+            "showFov": true
+          },
+          {
+            "id": "cp1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 495,
+            "y": 200,
+            "angle": 180,
+            "showFov": true
+          },
+          {
+            "id": "cp1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 235,
+            "y": 390,
+            "angle": -45,
+            "showFov": true
+          },
+          {
+            "id": "cp1-c2",
+            "side": "CT",
+            "slot": 2,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 310,
+            "y": 210,
+            "angle": 45,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "cu2-1",
+            "type": "smoke",
+            "fromX": 475,
+            "fromY": 325,
+            "toX": 245,
+            "toY": 335,
+            "color": "#22c55e",
+            "label": "\u5361\u8ECA/\u8B66\u5BB6\u7159",
+            "hasTrajectory": true
+          },
+          {
+            "id": "cu2-2",
+            "type": "molotov",
+            "fromX": 495,
+            "fromY": 200,
+            "toX": 310,
+            "toY": 195,
+            "color": "#f97316",
+            "label": "Quad\u6B7B\u9EDE\u706B",
+            "hasTrajectory": true
+          },
+          {
+            "id": "cu2-3",
+            "type": "flash",
+            "fromX": 455,
+            "fromY": 275,
+            "toX": 375,
+            "toY": 255,
+            "color": "#22c55e",
+            "label": "A\u9EDE\u9AD8\u9583",
+            "hasTrajectory": true
+          },
+          {
+            "id": "cu2-4",
+            "type": "c4",
+            "fromX": 315,
+            "fromY": 275,
+            "toX": 315,
+            "toY": 275,
+            "color": "#ef4444",
+            "label": "A\u5305\u9EDE(\u9810\u8A2D)",
+            "hasTrajectory": false
+          }
+        ],
+        "drawings": [
+          {
+            "id": "cd2-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 395,
+                "y": 365
+              },
+              {
+                "x": 355,
+                "y": 290
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "cd2-2",
+            "type": "arrow",
+            "color": "#22c55e",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 455,
+                "y": 275
+              },
+              {
+                "x": 345,
+                "y": 275
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "cd2-3",
+            "type": "arrow",
+            "color": "#f97316",
+            "width": 3,
+            "points": [
+              {
+                "x": 495,
+                "y": 200
+              },
+              {
+                "x": 365,
+                "y": 210
+              }
+            ],
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-11-26T17:52:00.277004Z",
+    "createdAt": "2026-11-26T13:00:00.277004Z"
+  },
+  {
+    "id": "inf-b-exec",
+    "title": "Inferno \u9999\u8549\u9053\u6436\u63A7\u8F49B\u7206\u5F48",
+    "mapId": "inferno",
+    "side": "T",
+    "roundType": "Full Buy",
+    "site": "B",
+    "tags": [
+      "\u9999\u8549\u9053",
+      "B\u7206\u5F48",
+      "\u9053\u5177\u6E05\u9EDE"
+    ],
+    "notes": "\u3010\u57F7\u884C\u91CD\u9EDE\u3011\n1. \u958B\u5C40\u96D9\u4EBA\u624B\u96F7\uFF0B\u71C3\u71D2\u5F48\u903C\u9000\u8ECA\u4F4D(Car)CT\uFF0C\u78BA\u4FDD1:25\u524D\u62FF\u4E0B\u9999\u8549\u9053\u77F3\u677F\u63A7\u5236\u6B0A\u3002\n2. \u7559\u4E0B1\u4EBA\u4E2D\u8DEF\u4F6F\u653B\u727D\u5236A\u9EDE\uFF0C\u5F850:48\u96C6\u7D50\u9032\u653BB\u9EDE\u3002\n3. \u8B66\u5BB6\u7159\u8207\u68FA\u6750\u7159\u540C\u6642\u843D\u5730\uFF0C\u71C3\u71D2\u5F48\u71D2\u6B7B\u9EDE\u8207\u4E00\u7BB1\uFF0C\u904E\u7246\u77AC\u7206\u9583\u5F8C\u5168\u901F\u9032\u9EDE\u4E0B\u5305\u3002",
+    "roster": [
+      {
+        "slot": 1,
+        "color": "#facc15",
+        "name": "P1 (\u9EC3)",
+        "role": "Entry",
+        "weapon": "AK-47",
+        "task": "\u6436\u8ECA\u4F4D\u7B2C\u4E00\u69CD\u4F4D\uFF0C\u9032\u9EDE\u5148\u6E05\u6C99\u888B\u8207\u6B7B\u9EDE"
+      },
+      {
+        "slot": 2,
+        "color": "#a855f7",
+        "name": "P2 (\u7D2B)",
+        "role": "Support",
+        "weapon": "AK-47",
+        "task": "\u8CA0\u8CAC\u68FA\u6750\u7159(Coffins)\u8207\u904E\u7246\u77AC\u7206\u9583"
+      },
+      {
+        "slot": 3,
+        "color": "#22c55e",
+        "name": "P3 (\u7DA0)",
+        "role": "IGL",
+        "weapon": "AK-47",
+        "task": "\u8CA0\u8CAC\u8B66\u5BB6\u7159(CT)\u8207\u4E00\u7BB1\u71C3\u71D2\u5F48\uFF0C\u5E36\u5305\u9032\u9EDE"
+      },
+      {
+        "slot": 4,
+        "color": "#38bdf8",
+        "name": "P4 (\u85CD)",
+        "role": "AWPer",
+        "weapon": "AWP",
+        "task": "\u958B\u5C40\u67B6\u9999\u8549\u9053\u9632\u524D\u58D3\uFF0C\u7206\u5F48\u5F8C\u67B6\u8B66\u5BB6\u7159"
+      },
+      {
+        "slot": 5,
+        "color": "#f97316",
+        "name": "P5 (\u6A58)",
+        "role": "Lurker",
+        "weapon": "AK-47",
+        "task": "\u4E2D\u8DEF/\u4E8C\u6A13\u4F6F\u653B\u727D\u5236\uFF0C\u65B7A\u8F49B\u56DE\u9632"
+      }
+    ],
+    "phases": [
+      {
+        "id": "i-p1",
+        "name": "1. \u9999\u8549\u9053\u596A\u53D6\u63A7\u5236\u6B0A",
+        "clock": "1:45",
+        "description": "\u624B\u96F7\u002B\u71C3\u71D2\u5F48\u6E05\u8ECA\u4F4D\u8207\u6C99\u888B\uFF0C\u62FF\u4E0B\u77F3\u677F\u524D\u7DDA",
+        "players": [
+          {
+            "id": "ip1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 440,
+            "y": 515,
+            "angle": -75,
+            "showFov": true
+          },
+          {
+            "id": "ip1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 438,
+            "y": 575,
+            "angle": -80,
+            "showFov": true
+          },
+          {
+            "id": "ip1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 442,
+            "y": 625,
+            "angle": -85,
+            "showFov": true
+          },
+          {
+            "id": "ip1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 390,
+            "y": 610,
+            "angle": -65,
+            "showFov": true
+          },
+          {
+            "id": "ip1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 545,
+            "y": 660,
+            "angle": -5,
+            "showFov": true
+          },
+          {
+            "id": "ip1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 540,
+            "y": 335,
+            "angle": 120,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "iu1-1",
+            "type": "he",
+            "fromX": 438,
+            "fromY": 575,
+            "toX": 472,
+            "toY": 410,
+            "color": "#a855f7",
+            "label": "\u8ECA\u4F4D\u96F7",
+            "hasTrajectory": true
+          },
+          {
+            "id": "iu1-2",
+            "type": "molotov",
+            "fromX": 440,
+            "fromY": 515,
+            "toX": 498,
+            "toY": 365,
+            "color": "#22c55e",
+            "label": "\u77F3\u677F/\u6C99\u888B\u706B",
+            "hasTrajectory": true
+          }
+        ],
+        "drawings": [
+          {
+            "id": "id1-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 440,
+                "y": 515
+              },
+              {
+                "x": 480,
+                "y": 395
+              }
+            ],
+            "text": ""
+          }
+        ]
+      },
+      {
+        "id": "i-p2",
+        "name": "2. B\u9EDE\u96D9\u7159\u002B\u6E05\u9EDE\u71C3\u71D2\u5F48",
+        "clock": "0:48",
+        "description": "\u8B66\u5BB6\u7159\u3001\u68FA\u6750\u7159\u540C\u6B65\u843D\u5730\uFF0C\u4E00\u7BB1\u706B\uFF0B\u904E\u7246\u9583\u9032\u9EDE\u4E0B\u5305",
+        "players": [
+          {
+            "id": "ip1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 535,
+            "y": 340,
+            "angle": -105,
+            "showFov": true
+          },
+          {
+            "id": "ip1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 485,
+            "y": 385,
+            "angle": -80,
+            "showFov": true
+          },
+          {
+            "id": "ip1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 520,
+            "y": 380,
+            "angle": -95,
+            "showFov": true
+          },
+          {
+            "id": "ip1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 468,
+            "y": 430,
+            "angle": -75,
+            "showFov": true
+          },
+          {
+            "id": "ip1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 635,
+            "y": 665,
+            "angle": -15,
+            "showFov": true
+          },
+          {
+            "id": "ip1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 535,
+            "y": 165,
+            "angle": 115,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "iu2-1",
+            "type": "smoke",
+            "fromX": 520,
+            "fromY": 380,
+            "toX": 615,
+            "toY": 220,
+            "color": "#22c55e",
+            "label": "\u8B66\u5BB6\u7159 (CT)",
+            "hasTrajectory": true
+          },
+          {
+            "id": "iu2-2",
+            "type": "smoke",
+            "fromX": 485,
+            "fromY": 385,
+            "toX": 565,
+            "toY": 140,
+            "color": "#a855f7",
+            "label": "\u68FA\u6750\u7159 (Coffins)",
+            "hasTrajectory": true
+          },
+          {
+            "id": "iu2-3",
+            "type": "molotov",
+            "fromX": 535,
+            "fromY": 340,
+            "toX": 445,
+            "toY": 185,
+            "color": "#facc15",
+            "label": "\u4E00\u7BB1/\u6B7B\u9EDE\u706B",
+            "hasTrajectory": true
+          },
+          {
+            "id": "iu2-4",
+            "type": "flash",
+            "fromX": 485,
+            "fromY": 385,
+            "toX": 540,
+            "toY": 265,
+            "color": "#a855f7",
+            "label": "\u904E\u7246\u77AC\u7206\u9583",
+            "hasTrajectory": true
+          },
+          {
+            "id": "iu2-5",
+            "type": "c4",
+            "fromX": 485,
+            "fromY": 225,
+            "toX": 485,
+            "toY": 225,
+            "color": "#ef4444",
+            "label": "B\u5305\u9EDE",
+            "hasTrajectory": false
+          }
+        ],
+        "drawings": [
+          {
+            "id": "id2-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 535,
+                "y": 340
+              },
+              {
+                "x": 495,
+                "y": 245
+              }
+            ],
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-11-26T17:15:00.277004Z",
+    "createdAt": "2026-11-26T14:00:00.277004Z"
+  },
+  {
+    "id": "anu-ct-def",
+    "title": "Anubis (2026\u65B0\u7248) CT 2-1-2 \u53CD\u6E05\u9632\u5B88",
+    "mapId": "anubis",
+    "side": "CT",
+    "roundType": "Full Buy",
+    "site": "Default",
+    "tags": [
+      "2026\u65B0\u7248",
+      "CT\u9632\u5B88",
+      "\u4E2D\u9580\u53CD\u6E05"
+    ],
+    "notes": "\u30102026 Anubis \u6539\u7248\u5C0D\u61C9\u9632\u5B88\u3011\n1. \u65B0\u7248\u4E2D\u9580\u65B9\u5411\u53CD\u8F49\u4E14\u6A4B\u6D1E\u4F4D\u79FB\u81F3\u4E2D\u9580\u524D\uFF1AAWPer \u5728\u4E2D\u8DEF\u96D9\u9580\u67B6\u7B2C\u4E00\u6642\u9593\u8CC7\u8A0A\uFF0C\u914D\u5408B\u5340\u5C0F\u9ED1\u5C4B(E-Box)\u968A\u53CB\u5229\u7528\u6C34\u4E0B\u624B\u96F7\u53CD\u6E05\u3002\n2. B\u9EDE\u5584\u7528 2026 \u65B0\u589E\u7684\u5C0F\u9ED1\u5C4B\u9802\u6D1E\u6295\u64F2\u9632\u7206\u5F48\u9583\u5149\u8207\u6EC5\u706B\u7159\u3002\n3. A\u9EDE\u5229\u7528\u53F0\u968E\u4E0A\u65B9\u65B0\u7248\u63A9\u9AD4\u7BB1\u4F4D\u5EFA\u7ACB\u4E00\u8FD1\u4E00\u9060\u4EA4\u53C9\u706B\u529B\u3002",
+    "roster": [
+      {
+        "slot": 1,
+        "color": "#38bdf8",
+        "name": "P1 (\u85CD)",
+        "role": "AWPer",
+        "weapon": "AWP",
+        "task": "\u4E2D\u8DEF\u65B0\u7248\u96D9\u9580\u67B6\u9EDE\u62BD\u4EBA\uFF0C\u88AB\u5C01\u7159\u5F8C\u9000\u5B88\u9023\u63A5"
+      },
+      {
+        "slot": 2,
+        "color": "#facc15",
+        "name": "P2 (\u9EC3)",
+        "role": "Entry",
+        "weapon": "M4A1-S",
+        "task": "A\u9EDE\u5229\u7528\u53F0\u968E\u4E0A\u65B9\u65B0\u7248\u7BB1\u4F4D\u67B6A\u5927\u8FD1\u9EDE"
+      },
+      {
+        "slot": 3,
+        "color": "#22c55e",
+        "name": "P3 (\u7DA0)",
+        "role": "IGL",
+        "weapon": "M4A4",
+        "task": "A\u9AD8\u53F0/\u5929\u5802\u88DC\u9632\u4F4D\uFF0C\u96A8\u6642\u652F\u63F4\u4E2D\u8DEF"
+      },
+      {
+        "slot": 4,
+        "color": "#a855f7",
+        "name": "P4 (\u7D2B)",
+        "role": "Support",
+        "weapon": "M4A1-S",
+        "task": "\u5C0F\u9ED1\u5C4B\u9023\u63A5\u4F4D\uFF0C\u6C34\u4E0B\u53CD\u6E05\u96F7\uFF0B\u9802\u6D1E\u652F\u63F4\u9583"
+      },
+      {
+        "slot": 5,
+        "color": "#f97316",
+        "name": "P5 (\u6A58)",
+        "role": "Lurker",
+        "weapon": "MP9",
+        "task": "B\u5305\u9EDE\u4E3B\u5B88\uFF0C\u55AE\u5411\u7159\u62D6\u5EF6B\u5916\u9032\u653B"
+      }
+    ],
+    "phases": [
+      {
+        "id": "a-p1",
+        "name": "1. \u9810\u8A2D\u9632\u5B88\u8207\u6C34\u4E0B\u53CD\u6E05",
+        "clock": "1:50",
+        "description": "2A - 1Mid - 2B \u91DD\u5C0D 2026 \u65B0\u7248\u4E2D\u9580\u8207\u6C34\u4E0B\u6295\u64F2\u524D\u671F\u53CD\u5236\u9053\u5177",
+        "players": [
+          {
+            "id": "ap1-1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "1",
+            "x": 562,
+            "y": 410,
+            "angle": 90,
+            "showFov": true
+          },
+          {
+            "id": "ap1-2",
+            "side": "CT",
+            "slot": 2,
+            "color": "#facc15",
+            "label": "2",
+            "x": 755,
+            "y": 290,
+            "angle": 95,
+            "showFov": true
+          },
+          {
+            "id": "ap1-3",
+            "side": "CT",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 640,
+            "y": 335,
+            "angle": 75,
+            "showFov": true
+          },
+          {
+            "id": "ap1-4",
+            "side": "CT",
+            "slot": 4,
+            "color": "#a855f7",
+            "label": "4",
+            "x": 395,
+            "y": 580,
+            "angle": 5,
+            "showFov": true
+          },
+          {
+            "id": "ap1-5",
+            "side": "CT",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 315,
+            "y": 490,
+            "angle": 115,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "au1-1",
+            "type": "he",
+            "fromX": 395,
+            "fromY": 580,
+            "toX": 560,
+            "toY": 580,
+            "color": "#a855f7",
+            "label": "\u6C34\u4E0B\u53CD\u6E05\u96F7",
+            "hasTrajectory": true
+          },
+          {
+            "id": "au1-2",
+            "type": "molotov",
+            "fromX": 755,
+            "fromY": 290,
+            "toX": 815,
+            "toY": 440,
+            "color": "#facc15",
+            "label": "A\u5927\u62D6\u5EF6\u706B",
+            "hasTrajectory": true
+          },
+          {
+            "id": "au1-3",
+            "type": "smoke",
+            "fromX": 315,
+            "fromY": 490,
+            "toX": 240,
+            "toY": 595,
+            "color": "#f97316",
+            "label": "B\u5916\u55AE\u5411\u7159",
+            "hasTrajectory": true
+          }
+        ],
+        "drawings": [
+          {
+            "id": "ad1-1",
+            "type": "dashed",
+            "color": "#38bdf8",
+            "width": 2.5,
+            "points": [
+              {
+                "x": 562,
+                "y": 410
+              },
+              {
+                "x": 562,
+                "y": 555
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "ad1-2",
+            "type": "dashed",
+            "color": "#facc15",
+            "width": 2.5,
+            "points": [
+              {
+                "x": 640,
+                "y": 335
+              },
+              {
+                "x": 760,
+                "y": 445
+              }
+            ],
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-11-26T17:35:00.277004Z",
+    "createdAt": "2026-11-26T16:00:00.277004Z"
+  },
+  {
+    "id": "d2-a-split",
+    "title": "Dust II XBOX\u7159\u4E2D\u9580\u593EA\u5C0F\u5FEB\u653B",
+    "mapId": "dust2",
+    "side": "T",
+    "roundType": "Force Buy",
+    "site": "Split",
+    "tags": [
+      "A\u5C0F",
+      "\u5F37\u8D77\u5C40",
+      "\u593E\u64CA"
+    ],
+    "notes": "\u3010\u57F7\u884C\u91CD\u9EDE\u3011\n1. \u958B\u5C40\u7ACB\u523B\u4E1F\u51FA XBOX \u7159\u9727\uFF0C\u5C4F\u853D\u4E2D\u9580\u5927\u72D9\u8996\u7DDA\u3002\n2. 3\u4EBA\u8D70A\u5C0F\u6A13\u68AF\u96C6\u7D50\uFF0C1\u4EBAA\u5927\u6E05\u85CD\u7BB1\u4E26\u88FD\u9020\u58D3\u529B\uFF0C1\u4EBA\u4E2D\u9580\u67B6\u9632B1\u524D\u58D3\u3002\n3. \u96D9\u9583\u4E0AA\u5C0F\u6E05\u659C\u5761\u8207\u8B66\u5BB6\uFF0C\u540C\u6B65\u9032A\u9EDE\u4E0B\u5305\u63A7A\u5C0F\u9AD8\u9EDE\u3002",
+    "roster": [
+      {
+        "slot": 1,
+        "color": "#facc15",
+        "name": "P1 (\u9EC3)",
+        "role": "Entry",
+        "weapon": "Galil AR",
+        "task": "\u6436A\u5C0F\u6A13\u68AF\u7B2C\u4E00\u8EAB\u4F4D\uFF0C\u6E05A\u5C0F\u8FD1\u9EDE"
+      },
+      {
+        "slot": 2,
+        "color": "#a855f7",
+        "name": "P2 (\u7D2B)",
+        "role": "Support",
+        "weapon": "MAC-10",
+        "task": "\u4E1FXBOX\u7159 \u002B \u96D9A\u5C0F\u77AC\u7206\u9583"
+      },
+      {
+        "slot": 3,
+        "color": "#22c55e",
+        "name": "P3 (\u7DA0)",
+        "role": "IGL",
+        "weapon": "AK-47",
+        "task": "A\u5C0F\u7B2C\u4E09\u8EAB\u4F4D\u88DC\u69CD\u4E26\u5E36\u5305\u9032A\u9EDE"
+      },
+      {
+        "slot": 4,
+        "color": "#38bdf8",
+        "name": "P4 (\u85CD)",
+        "role": "AWPer",
+        "weapon": "SSG 08",
+        "task": "\u4E2D\u9580\u67B6\u9632CT\u524D\u58D3\uFF0C\u5F8C\u671F\u7A7F\u4E2D\u9580\u593E\u64CA\u8B66\u5BB6"
+      },
+      {
+        "slot": 5,
+        "color": "#f97316",
+        "name": "P5 (\u6A58)",
+        "role": "Lurker",
+        "weapon": "Desert Eagle",
+        "task": "A\u5927\u6E05\u85CD\u7BB1\uFF0C\u9032\u9EDE\u6642\u5F9E\u659C\u5761\u540C\u6B65\u62C9\u51FA"
+      }
+    ],
+    "phases": [
+      {
+        "id": "d-p1",
+        "name": "1. XBOX\u7159\u8207\u6436A\u5C0F",
+        "clock": "1:45",
+        "description": "\u5C01\u9396\u4E2D\u9580\u72D9\u64CA\uFF0C\u5FEB\u901F\u6436\u4F54A\u5C0F\u6A13\u68AF\u4E26\u96D9\u9583\u9032A",
+        "players": [
+          {
+            "id": "dp1-1",
+            "side": "T",
+            "slot": 1,
+            "color": "#facc15",
+            "label": "1",
+            "x": 560,
+            "y": 400,
+            "angle": -25,
+            "showFov": true
+          },
+          {
+            "id": "dp1-2",
+            "side": "T",
+            "slot": 2,
+            "color": "#a855f7",
+            "label": "2",
+            "x": 505,
+            "y": 450,
+            "angle": -55,
+            "showFov": true
+          },
+          {
+            "id": "dp1-3",
+            "side": "T",
+            "slot": 3,
+            "color": "#22c55e",
+            "label": "3",
+            "x": 490,
+            "y": 510,
+            "angle": -75,
+            "showFov": true
+          },
+          {
+            "id": "dp1-4",
+            "side": "T",
+            "slot": 4,
+            "color": "#38bdf8",
+            "label": "4",
+            "x": 455,
+            "y": 530,
+            "angle": -90,
+            "showFov": true
+          },
+          {
+            "id": "dp1-5",
+            "side": "T",
+            "slot": 5,
+            "color": "#f97316",
+            "label": "5",
+            "x": 770,
+            "y": 565,
+            "angle": -65,
+            "showFov": true
+          },
+          {
+            "id": "dp1-c1",
+            "side": "CT",
+            "slot": 1,
+            "color": "#38bdf8",
+            "label": "CT",
+            "x": 795,
+            "y": 165,
+            "angle": 145,
+            "showFov": true
+          }
+        ],
+        "utilities": [
+          {
+            "id": "du1-1",
+            "type": "smoke",
+            "fromX": 490,
+            "fromY": 510,
+            "toX": 478,
+            "toY": 400,
+            "color": "#a855f7",
+            "label": "XBOX\u7159",
+            "hasTrajectory": true
+          },
+          {
+            "id": "du1-2",
+            "type": "flash",
+            "fromX": 560,
+            "fromY": 400,
+            "toX": 635,
+            "toY": 300,
+            "color": "#facc15",
+            "label": "A\u5C0F\u77AC\u7206\u9583",
+            "hasTrajectory": true
+          },
+          {
+            "id": "du1-3",
+            "type": "smoke",
+            "fromX": 630,
+            "fromY": 355,
+            "toX": 610,
+            "toY": 230,
+            "color": "#22c55e",
+            "label": "\u8B66\u5BB6\u904E\u9EDE\u7159",
+            "hasTrajectory": true
+          }
+        ],
+        "drawings": [
+          {
+            "id": "dd1-1",
+            "type": "arrow",
+            "color": "#facc15",
+            "width": 3.5,
+            "points": [
+              {
+                "x": 560,
+                "y": 400
+              },
+              {
+                "x": 635,
+                "y": 335
+              },
+              {
+                "x": 755,
+                "y": 195
+              }
+            ],
+            "text": ""
+          },
+          {
+            "id": "dd1-2",
+            "type": "arrow",
+            "color": "#f97316",
+            "width": 3,
+            "points": [
+              {
+                "x": 770,
+                "y": 565
+              },
+              {
+                "x": 860,
+                "y": 355
+              }
+            ],
+            "text": ""
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-11-26T17:30:00.277004Z",
+    "createdAt": "2026-11-26T17:00:00.277004Z"
+  }
+]

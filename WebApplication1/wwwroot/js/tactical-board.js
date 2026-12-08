@@ -10,7 +10,9 @@ class TacticalBoard {
     this.mapId = 'mirage';
     this.floor = 'upper'; // 'upper' | 'lower'
     this.radarCache = {}; // url -> HTMLImageElement
+    this.navMeshCache = {}; // url -> { mesh }
     this.phase = null; // { players, utilities, drawings }
+    this.prevPhase = null;
     this.customRadarImg = null;
     this.customRadarOpacity = 0.92;
 
@@ -39,7 +41,7 @@ class TacticalBoard {
     this.hoveredLineupId = null;
 
     // Interaction state
-    this.selected = null; // { kind: 'player'|'utility'|'drawing', id, part?: 'body'|'aim'|'from'|'to' }
+    this.selected = null; // { kind: 'player'|'utility'|'drawing', id, part?: 'body'|'aim'|'from'|'to'|'waypoint' }
     this.dragState = null;
     this.hoverWorld = null;
     this.spacePressed = false;
@@ -48,11 +50,12 @@ class TacticalBoard {
     this.playback = {
       active: false,
       phases: [],
+      plans: [],
       phaseIndex: 0,
       progress: 0, // 0..1
       rafId: null,
       lastTime: 0,
-      durationPerPhase: 2400 // ms
+      durationPerPhase: 2400 // ms fallback
     };
 
     this._bindEvents();
@@ -79,15 +82,69 @@ class TacticalBoard {
     [mapDef.radar, mapDef.lowerRadar].filter(Boolean).forEach((url) => {
       if (!this.radarCache[url]) {
         const img = new Image();
-        img.onload = () => this.render();
+        img.onload = () => {
+          delete this.navMeshCache[url];
+          if (this.playback.active) {
+            this.playback.plans = this._buildPlaybackPlans(this.playback.phases);
+          }
+          this.render();
+        };
         img.src = url;
         this.radarCache[url] = img;
       }
     });
   }
 
-  setPhase(phase) {
+  _getActiveNavMesh() {
+    if (!window.RadarNavMesh) return null;
+    if (this.customRadarImg) {
+      const key = 'custom';
+      if (this.navMeshCache[key]) return this.navMeshCache[key].mesh;
+      if (this.customRadarImg.complete && this.customRadarImg.naturalWidth > 0) {
+        const mesh = window.RadarNavMesh.buildFromImage(this.customRadarImg);
+        this.navMeshCache[key] = { mesh };
+        return mesh;
+      }
+      return null;
+    }
+
+    const mapDef = CS2_MAPS[this.mapId] || CS2_MAPS.mirage;
+    const url = (this.floor === 'lower' && mapDef.lowerRadar) ? mapDef.lowerRadar : mapDef.radar;
+    if (!url) return null;
+
+    if (this.navMeshCache[url]) return this.navMeshCache[url].mesh;
+    const img = this.radarCache[url];
+    if (img && img.complete && img.naturalWidth > 0) {
+      const mesh = window.RadarNavMesh.buildFromImage(img);
+      this.navMeshCache[url] = { mesh };
+      return mesh;
+    }
+    return null;
+  }
+
+  _findMatchingPrevPlayer(prevPhase, cp) {
+    if (!prevPhase || !Array.isArray(prevPhase.players) || !cp) return null;
+    return prevPhase.players.find(x => x.id === cp.id || (x.side === cp.side && x.slot === cp.slot)) || null;
+  }
+
+  _computePlayerPath(pp, cp) {
+    const pts = [
+      { x: pp.x, y: pp.y },
+      ...(Array.isArray(cp.waypoints) ? cp.waypoints : []),
+      { x: cp.x, y: cp.y }
+    ];
+    const navMesh = this._getActiveNavMesh();
+    if (navMesh) {
+      return navMesh.findMultiPointPath(pts);
+    }
+    return window.RadarNavMesh
+      ? window.RadarNavMesh.directPolyline(pts)
+      : { points: pts, cumLen: [0, 0], totalLen: 0 };
+  }
+
+  setPhase(phase, prevPhase = null) {
     this.phase = phase;
+    this.prevPhase = prevPhase || null;
     this.selected = null;
     this.dragState = null;
     this.render();
@@ -131,6 +188,7 @@ class TacticalBoard {
   }
 
   setCustomRadar(img) {
+    delete this.navMeshCache['custom'];
     this.customRadarImg = img;
     this.render();
   }
@@ -272,7 +330,7 @@ class TacticalBoard {
   _hitTest(wx, wy) {
     if (!this.phase) return null;
 
-    // 1. Check aim handle of selected player first
+    // 1. Check aim handle & route waypoints of selected player first
     if (this.selected?.kind === 'player') {
       const p = this.phase.players.find(x => x.id === this.selected.id);
       if (p) {
@@ -281,6 +339,14 @@ class TacticalBoard {
         const hy = p.y + Math.sin(rad) * 34;
         if (Math.hypot(wx - hx, wy - hy) <= 14) {
           return { kind: 'player', id: p.id, part: 'aim', obj: p };
+        }
+        if (Array.isArray(p.waypoints)) {
+          for (let k = p.waypoints.length - 1; k >= 0; k--) {
+            const wp = p.waypoints[k];
+            if (Math.hypot(wx - wp.x, wy - wp.y) <= 12) {
+              return { kind: 'player', id: p.id, part: 'waypoint', wpIndex: k, obj: p };
+            }
+          }
         }
       }
     }
@@ -398,6 +464,9 @@ class TacticalBoard {
         if (hit.kind === 'player' && (hit.part === 'aim' || e.shiftKey)) {
           this.callbacks.onBeforeMutate?.();
           this.dragState = { mode: 'aim-player', obj: hit.obj };
+        } else if (hit.kind === 'player' && hit.part === 'waypoint') {
+          this.callbacks.onBeforeMutate?.();
+          this.dragState = { mode: 'move-waypoint', obj: hit.obj, wpIndex: hit.wpIndex };
         } else if (hit.kind === 'player') {
           this.callbacks.onBeforeMutate?.();
           this.dragState = { mode: 'move-player', obj: hit.obj, dx: wx - hit.obj.x, dy: wy - hit.obj.y };
@@ -594,6 +663,16 @@ class TacticalBoard {
       return;
     }
 
+    if (ds.mode === 'move-waypoint') {
+      const wp = ds.obj.waypoints?.[ds.wpIndex];
+      if (wp) {
+        wp.x = Math.max(15, Math.min(985, Math.round(wx)));
+        wp.y = Math.max(15, Math.min(985, Math.round(wy)));
+        this.render();
+      }
+      return;
+    }
+
     if (ds.mode === 'move-utility') {
       if (ds.part === 'from') {
         ds.obj.fromX = Math.max(15, Math.min(985, Math.round(wx)));
@@ -667,7 +746,7 @@ class TacticalBoard {
         }
       }
       this.render();
-    } else if (['move-player', 'aim-player', 'move-utility', 'place-utility', 'move-drawing'].includes(ds.mode)) {
+    } else if (['move-player', 'aim-player', 'move-waypoint', 'move-utility', 'place-utility', 'move-drawing'].includes(ds.mode)) {
       this.callbacks.onMutate?.();
       this.callbacks.onSelectionChange?.(this.getSelectedObject());
     }
@@ -688,6 +767,13 @@ class TacticalBoard {
         this.callbacks.onSelectionChange?.(this.getSelectedObject());
         this.render();
       }
+    } else if (hit.kind === 'player' && hit.part === 'waypoint') {
+      this.callbacks.onBeforeMutate?.();
+      hit.obj.waypoints.splice(hit.wpIndex, 1);
+      if (hit.obj.waypoints.length === 0) delete hit.obj.waypoints;
+      this.callbacks.onMutate?.();
+      this.callbacks.onSelectionChange?.(this.getSelectedObject());
+      this.render();
     } else if (hit.kind === 'player') {
       const next = prompt('修改隊員代號（例如：1、AWP、IGL）：', hit.obj.label || '');
       if (next !== null && next.trim()) {
@@ -748,36 +834,124 @@ class TacticalBoard {
     return null;
   }
 
+  hasPrevMatchForSelected() {
+    if (this.selected?.kind !== 'player' || !this.phase || !this.prevPhase) return false;
+    const cp = this.phase.players.find(x => x.id === this.selected.id);
+    return !!this._findMatchingPrevPlayer(this.prevPhase, cp);
+  }
+
+  addWaypointForSelected() {
+    if (this.selected?.kind !== 'player' || !this.phase || !this.prevPhase) return;
+    const cp = this.phase.players.find(x => x.id === this.selected.id);
+    const pp = this._findMatchingPrevPlayer(this.prevPhase, cp);
+    if (!cp || !pp) return;
+
+    this.callbacks.onBeforeMutate?.();
+    const poly = this._computePlayerPath(pp, cp);
+    let mid = window.RadarNavMesh
+      ? window.RadarNavMesh.samplePolyline(poly, poly.totalLen * 0.5, 20)
+      : { x: (pp.x + cp.x) * 0.5, y: (pp.y + cp.y) * 0.5 };
+
+    const navMesh = this._getActiveNavMesh();
+    if (navMesh) {
+      mid = navMesh.snapWorldPoint(mid.x, mid.y, 16);
+    }
+
+    if (!Array.isArray(cp.waypoints)) cp.waypoints = [];
+    cp.waypoints.push({
+      x: Math.max(20, Math.min(980, Math.round(mid.x))),
+      y: Math.max(20, Math.min(980, Math.round(mid.y)))
+    });
+    this.callbacks.onMutate?.();
+    this.callbacks.onSelectionChange?.(this.getSelectedObject());
+    this.render();
+  }
+
+  clearWaypointsForSelected() {
+    if (this.selected?.kind !== 'player' || !this.phase) return;
+    const cp = this.phase.players.find(x => x.id === this.selected.id);
+    if (!cp || !Array.isArray(cp.waypoints) || cp.waypoints.length === 0) return;
+
+    this.callbacks.onBeforeMutate?.();
+    delete cp.waypoints;
+    this.callbacks.onMutate?.();
+    this.callbacks.onSelectionChange?.(this.getSelectedObject());
+    this.render();
+  }
+
   // ===== Multi-Phase Animated Simulation Playback =====
+  _buildPlaybackPlans(phases) {
+    const plans = [];
+    for (let i = 0; i < phases.length; i++) {
+      if (i === 0) {
+        plans.push({ duration: 2400, playerPaths: new Map() });
+        continue;
+      }
+      const prev = phases[i - 1];
+      const curr = phases[i];
+      const playerPaths = new Map();
+      let maxDist = 0;
+
+      for (const cp of (curr.players || [])) {
+        const pp = this._findMatchingPrevPlayer(prev, cp);
+        if (!pp) continue;
+        const poly = this._computePlayerPath(pp, cp);
+        playerPaths.set(cp.id, { pp, cp, poly });
+        if (poly.totalLen > maxDist) maxDist = poly.totalLen;
+      }
+
+      const duration = Math.round(Math.max(2200, Math.min(4400, 1650 + maxDist * 4.2)));
+      plans.push({ duration, playerPaths });
+    }
+    return plans;
+  }
+
+  _lerpAngle(a, b, f) {
+    let da = (b || 0) - (a || 0);
+    while (da > 180) da -= 360;
+    while (da < -180) da += 360;
+    return (a || 0) + da * Math.max(0, Math.min(1, f));
+  }
+
   startPlayback(phases) {
     if (!phases || phases.length === 0) return;
     this.stopPlayback();
     this.playback.active = true;
     this.playback.phases = phases;
+    this.playback.plans = this._buildPlaybackPlans(phases);
     this.playback.phaseIndex = 0;
     this.playback.progress = 0;
     this.playback.lastTime = performance.now();
     this.callbacks.onPlaybackState?.(true, 0);
+    this.callbacks.onPlaybackProgress?.(0, 0);
 
     const tick = (now) => {
       if (!this.playback.active) return;
       const dt = now - this.playback.lastTime;
       this.playback.lastTime = now;
 
-      this.playback.progress += dt / this.playback.durationPerPhase;
+      const plan = this.playback.plans[this.playback.phaseIndex];
+      const dur = plan?.duration || this.playback.durationPerPhase;
+      this.playback.progress += dt / dur;
+
       if (this.playback.progress >= 1) {
         if (this.playback.phaseIndex < this.playback.phases.length - 1) {
           this.playback.phaseIndex++;
           this.playback.progress = 0;
           this.callbacks.onPlaybackState?.(true, this.playback.phaseIndex);
+          this.callbacks.onPlaybackProgress?.(this.playback.phaseIndex, 0);
         } else {
           // Hold last frame briefly then stop
           this.playback.progress = 1;
+          this.callbacks.onPlaybackProgress?.(this.playback.phaseIndex, 1);
           this.render();
           setTimeout(() => this.stopPlayback(), 900);
           return;
         }
+      } else {
+        this.callbacks.onPlaybackProgress?.(this.playback.phaseIndex, Math.min(1, this.playback.progress));
       }
+
       this.render();
       this.playback.rafId = requestAnimationFrame(tick);
     };
@@ -791,6 +965,7 @@ class TacticalBoard {
     }
     const wasActive = this.playback.active;
     this.playback.active = false;
+    this.callbacks.onPlaybackProgress?.(this.playback.phaseIndex, 0);
     if (wasActive) {
       this.callbacks.onPlaybackState?.(false, this.playback.phaseIndex);
       this.render();
@@ -799,33 +974,68 @@ class TacticalBoard {
 
   _getRenderPhaseData() {
     if (!this.playback.active) {
-      return { phase: this.phase, utilProgress: 1 };
+      return { phase: this.phase, utilProgress: 1, trails: [] };
     }
 
     const phases = this.playback.phases;
     const idx = this.playback.phaseIndex;
     const t = this.playback.progress;
-    const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
     const curr = phases[idx];
     const prev = idx > 0 ? phases[idx - 1] : null;
 
     if (!prev) {
-      return { phase: curr, utilProgress: Math.min(1, t * 1.45) };
+      return { phase: curr, utilProgress: Math.min(1, t * 1.4), trails: [] };
     }
 
-    // Interpolate players matched by id or (side + slot)
-    const interpPlayers = curr.players.map(cp => {
-      const pp = prev.players.find(x => x.id === cp.id || (x.side === cp.side && x.slot === cp.slot));
+    const plan = this.playback.plans[idx];
+    const moveT = Math.min(1, t / 0.86);
+    const ease = moveT < 0.5 ? 2 * moveT * moveT : 1 - Math.pow(-2 * moveT + 2, 2) / 2;
+    const trails = [];
+
+    // Interpolate players along NavMesh walkable polylines
+    const interpPlayers = (curr.players || []).map(cp => {
+      const entry = plan?.playerPaths?.get(cp.id);
+      const pp = entry?.pp || this._findMatchingPrevPlayer(prev, cp);
       if (!pp) return cp;
-      let da = cp.angle - pp.angle;
-      while (da > 180) da -= 360;
-      while (da < -180) da += 360;
+
+      const poly = entry?.poly || this._computePlayerPath(pp, cp);
+      const traveledDist = ease * poly.totalLen;
+      const sample = window.RadarNavMesh
+        ? window.RadarNavMesh.samplePolyline(poly, traveledDist, 28)
+        : {
+            x: pp.x + (cp.x - pp.x) * ease,
+            y: pp.y + (cp.y - pp.y) * ease,
+            tangentAngle: cp.angle
+          };
+
+      let angle;
+      if (poly.totalLen > 24) {
+        if (moveT < 0.14) {
+          angle = this._lerpAngle(pp.angle, sample.tangentAngle, moveT / 0.14);
+        } else if (moveT <= 0.76) {
+          angle = sample.tangentAngle;
+        } else {
+          angle = this._lerpAngle(sample.tangentAngle, cp.angle, (moveT - 0.76) / 0.24);
+        }
+      } else {
+        angle = this._lerpAngle(pp.angle, cp.angle, ease);
+      }
+
+      if (poly.totalLen > 12) {
+        const teamRing = cp.side === 'T' ? '#de9b35' : '#5d9cec';
+        trails.push({
+          color: cp.color || teamRing,
+          poly,
+          traveledDist
+        });
+      }
+
       return {
         ...cp,
-        x: pp.x + (cp.x - pp.x) * ease,
-        y: pp.y + (cp.y - pp.y) * ease,
-        angle: pp.angle + da * ease
+        x: sample.x,
+        y: sample.y,
+        angle
       };
     });
 
@@ -834,7 +1044,8 @@ class TacticalBoard {
         ...curr,
         players: interpPlayers
       },
-      utilProgress: Math.min(1, Math.max(0, (t - 0.15) / 0.65))
+      utilProgress: Math.min(1, Math.max(0, (t - 0.12) / 0.68)),
+      trails
     };
   }
 
@@ -886,10 +1097,24 @@ class TacticalBoard {
       this._drawCallouts(ctx, mapDef);
     }
 
-    // 4. Phase Objects (Drawings -> Utilities -> Players)
-    const { phase, utilProgress } = this._getRenderPhaseData();
+    // 4. Phase Objects (Drawings -> Trails/Preview -> Utilities -> Players)
+    const { phase, utilProgress, trails } = this._getRenderPhaseData();
     if (phase) {
-      this._drawDrawings(ctx, phase.drawings || []);
+      if (this.playback.active) {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+        this._drawDrawings(ctx, phase.drawings || []);
+        ctx.restore();
+      } else {
+        this._drawDrawings(ctx, phase.drawings || []);
+      }
+
+      if (trails && trails.length > 0) {
+        this._drawPlaybackTrails(ctx, trails);
+      } else if (!this.playback.active && !exportMeta && this.selected?.kind === 'player' && this.prevPhase) {
+        this._drawSelectedPlayerRoute(ctx);
+      }
+
       this._drawUtilities(ctx, phase.utilities || [], utilProgress);
       this._drawPlayers(ctx, phase.players || []);
     }
@@ -979,7 +1204,13 @@ class TacticalBoard {
     if (!url) return;
     if (!this.radarCache[url]) {
       const img = new Image();
-      img.onload = () => this.render();
+      img.onload = () => {
+        delete this.navMeshCache[url];
+        if (this.playback.active) {
+          this.playback.plans = this._buildPlaybackPlans(this.playback.phases);
+        }
+        this.render();
+      };
       img.src = url;
       this.radarCache[url] = img;
     }
@@ -1078,6 +1309,152 @@ class TacticalBoard {
     }
   }
 
+  _drawPlaybackTrails(ctx, trails) {
+    for (const tr of trails) {
+      const { points, cumLen, totalLen } = tr.poly;
+      if (!points || points.length < 2 || totalLen <= 12) continue;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Faint planned route ahead
+      ctx.strokeStyle = tr.color;
+      ctx.globalAlpha = 0.22;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 6]);
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Origin marker ring
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.arc(points[0].x, points[0].y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#0d1117';
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = tr.color;
+      ctx.stroke();
+
+      // Traversed GOTV breadcrumb trail up to traveledDist
+      const d = Math.max(0, Math.min(totalLen, tr.traveledDist));
+      if (d > 1) {
+        ctx.globalAlpha = 0.72;
+        ctx.strokeStyle = tr.color;
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) {
+          if (cumLen[i] <= d) {
+            ctx.lineTo(points[i].x, points[i].y);
+          } else {
+            const segLen = cumLen[i] - cumLen[i - 1];
+            const ratio = segLen > 0.001 ? (d - cumLen[i - 1]) / segLen : 0;
+            ctx.lineTo(
+              points[i - 1].x + (points[i].x - points[i - 1].x) * ratio,
+              points[i - 1].y + (points[i].y - points[i - 1].y) * ratio
+            );
+            break;
+          }
+        }
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  _drawSelectedPlayerRoute(ctx) {
+    if (!this.selected || this.selected.kind !== 'player' || !this.phase || !this.prevPhase) return;
+    const cp = this.phase.players.find(x => x.id === this.selected.id);
+    const pp = this._findMatchingPrevPlayer(this.prevPhase, cp);
+    if (!cp || !pp) return;
+
+    const poly = this._computePlayerPath(pp, cp);
+    const col = cp.color || (cp.side === 'T' ? '#de9b35' : '#5d9cec');
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (poly.points.length >= 2 && poly.totalLen > 6) {
+      // Dashed walkable route preview
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = 0.85;
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(poly.points[0].x, poly.points[0].y);
+      for (let i = 1; i < poly.points.length; i++) {
+        ctx.lineTo(poly.points[i].x, poly.points[i].y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Directional chevrons along the route
+      if (window.RadarNavMesh && poly.totalLen > 40) {
+        const step = Math.max(55, poly.totalLen / 4);
+        for (let d = step * 0.6; d < poly.totalLen - 22; d += step) {
+          const s = window.RadarNavMesh.samplePolyline(poly, d, 18);
+          const ang = (s.tangentAngle * Math.PI) / 180;
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(ang);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-4.5, -4);
+          ctx.lineTo(2.5, 0);
+          ctx.lineTo(-4.5, 4);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    // Ghost ring at previous phase origin
+    ctx.globalAlpha = 0.72;
+    ctx.beginPath();
+    ctx.arc(pp.x, pp.y, 11, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(13, 17, 23, 0.78)';
+    ctx.fill();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = col;
+    ctx.font = '700 9px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(cp.label || String(cp.slot), pp.x, pp.y + 0.5);
+
+    // Draggable diamond handles for custom waypoints
+    if (Array.isArray(cp.waypoints)) {
+      ctx.globalAlpha = 1;
+      for (let k = 0; k < cp.waypoints.length; k++) {
+        const wp = cp.waypoints[k];
+        ctx.save();
+        ctx.translate(wp.x, wp.y);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = col;
+        ctx.fillRect(-5.5, -5.5, 11, 11);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(-5.5, -5.5, 11, 11);
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+
   _drawUtilities(ctx, utilities, progress = 1) {
     for (const u of utilities) {
       const isSelected = this.selected?.kind === 'utility' && this.selected.id === u.id;
@@ -1087,6 +1464,7 @@ class TacticalBoard {
       const flyT = Math.min(1, progress * 1.35);
       const curX = u.hasTrajectory ? u.fromX + (u.toX - u.fromX) * flyT : u.toX;
       const curY = u.hasTrajectory ? u.fromY + (u.toY - u.fromY) * flyT : u.toY;
+      const arcLift = (u.hasTrajectory && u.type !== 'c4' && flyT < 1) ? Math.sin(flyT * Math.PI) * 18 : 0;
       const bloomT = u.hasTrajectory ? Math.max(0, Math.min(1, (progress - 0.55) / 0.45)) : Math.min(1, progress * 1.5);
 
       // 1. Trajectory line
@@ -1109,12 +1487,20 @@ class TacticalBoard {
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.stroke();
+
+        // Subtle floor shadow under airborne grenade
+        if (arcLift > 2) {
+          ctx.beginPath();
+          ctx.arc(curX, curY, 4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+          ctx.fill();
+        }
         ctx.restore();
       }
 
       // 2. Effect area & icon (when landed or static)
       const x = flyT < 1 ? curX : u.toX;
-      const y = flyT < 1 ? curY : u.toY;
+      const y = (flyT < 1 ? curY : u.toY) - arcLift;
 
       if (u.type === 'smoke') {
         if (bloomT > 0.05) {

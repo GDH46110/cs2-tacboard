@@ -50,6 +50,7 @@ public class PlayerToken
     public double Y { get; set; } // normalized 0..1000
     public double Angle { get; set; } = -45; // degrees
     public bool ShowFov { get; set; } = true;
+    public List<CanvasPoint>? Waypoints { get; set; }
 }
 
 public class UtilityItem

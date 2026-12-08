@@ -255,7 +255,7 @@ public class TacticStore
                         {
                             new() { Id = "mp1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 685, Y = 645, Angle = -175 },
                             new() { Id = "mp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 770, Y = 635, Angle = -155 },
-                            new() { Id = "mp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 755, Y = 680, Angle = -160 },
+                            new() { Id = "mp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 745, Y = 650, Angle = -160 },
                             new() { Id = "mp1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 740, Y = 765, Angle = 180 },
                             new() { Id = "mp1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 695, Y = 455, Angle = 175 },
                             new() { Id = "mp1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 495, Y = 750, Angle = -10 },
@@ -365,7 +365,7 @@ public class TacticStore
                             new() { Id = "cp1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 540, Y = 540, Angle = 175 },
                             new() { Id = "cp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 605, Y = 545, Angle = 180 },
                             new() { Id = "cp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 485, Y = 365, Angle = -105 },
-                            new() { Id = "cp1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 505, Y = 415, Angle = -95 },
+                            new() { Id = "cp1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 475, Y = 400, Angle = -95 },
                             new() { Id = "cp1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 560, Y = 295, Angle = -135 },
                             new() { Id = "cp1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 300, Y = 520, Angle = 0 },
                             new() { Id = "cp1-c2", Side = "CT", Slot = 2, Color = "#38bdf8", Label = "CT", X = 415, Y = 235, Angle = 75 }
@@ -389,12 +389,12 @@ public class TacticStore
                         Description = "公路推進配合A大與鐵門同步爆閃，包夾叉車與紅箱",
                         Players = new()
                         {
-                            new() { Id = "cp1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 395, Y = 365, Angle = -115 },
-                            new() { Id = "cp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 425, Y = 450, Angle = -105 },
+                            new() { Id = "cp1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 328, Y = 360, Angle = -115 },
+                            new() { Id = "cp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 328, Y = 455, Angle = -105 },
                             new() { Id = "cp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 455, Y = 275, Angle = -170 },
                             new() { Id = "cp1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 475, Y = 325, Angle = -160 },
                             new() { Id = "cp1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 495, Y = 200, Angle = 180 },
-                            new() { Id = "cp1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 235, Y = 390, Angle = -45 },
+                            new() { Id = "cp1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 192, Y = 395, Angle = -45 },
                             new() { Id = "cp1-c2", Side = "CT", Slot = 2, Color = "#38bdf8", Label = "CT", X = 310, Y = 210, Angle = 45 }
                         },
                         Utilities = new()
@@ -406,7 +406,7 @@ public class TacticStore
                         },
                         Drawings = new()
                         {
-                            new() { Id = "cd2-1", Type = "arrow", Color = "#facc15", Width = 3.5, Points = new() { new() { X = 395, Y = 365 }, new() { X = 355, Y = 290 } } },
+                            new() { Id = "cd2-1", Type = "arrow", Color = "#facc15", Width = 3.5, Points = new() { new() { X = 328, Y = 360 }, new() { X = 355, Y = 290 } } },
                             new() { Id = "cd2-2", Type = "arrow", Color = "#22c55e", Width = 3.5, Points = new() { new() { X = 455, Y = 275 }, new() { X = 345, Y = 275 } } },
                             new() { Id = "cd2-3", Type = "arrow", Color = "#f97316", Width = 3, Points = new() { new() { X = 495, Y = 200 }, new() { X = 365, Y = 210 } } }
                         }
@@ -450,7 +450,7 @@ public class TacticStore
                             new() { Id = "ip1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 442, Y = 625, Angle = -85 },
                             new() { Id = "ip1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 390, Y = 610, Angle = -65 },
                             new() { Id = "ip1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 545, Y = 660, Angle = -5 },
-                            new() { Id = "ip1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 540, Y = 335, Angle = 120 }
+                            new() { Id = "ip1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 565, Y = 335, Angle = 120 }
                         },
                         Utilities = new()
                         {
@@ -470,24 +470,24 @@ public class TacticStore
                         Description = "警家煙、棺材煙同步落地，一箱火＋過牆閃進點下包",
                         Players = new()
                         {
-                            new() { Id = "ip1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 535, Y = 340, Angle = -105 },
+                            new() { Id = "ip1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 562, Y = 352, Angle = -105 },
                             new() { Id = "ip1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 485, Y = 385, Angle = -80 },
                             new() { Id = "ip1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 520, Y = 380, Angle = -95 },
                             new() { Id = "ip1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 468, Y = 430, Angle = -75 },
                             new() { Id = "ip1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 635, Y = 665, Angle = -15 },
-                            new() { Id = "ip1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 535, Y = 165, Angle = 115 }
+                            new() { Id = "ip1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 572, Y = 138, Angle = 115 }
                         },
                         Utilities = new()
                         {
                             new() { Id = "iu2-1", Type = "smoke", FromX = 520, FromY = 380, ToX = 615, ToY = 220, Color = "#22c55e", Label = "警家煙 (CT)" },
                             new() { Id = "iu2-2", Type = "smoke", FromX = 485, FromY = 385, ToX = 565, ToY = 140, Color = "#a855f7", Label = "棺材煙 (Coffins)" },
-                            new() { Id = "iu2-3", Type = "molotov", FromX = 535, FromY = 340, ToX = 445, ToY = 185, Color = "#facc15", Label = "一箱/死點火" },
+                            new() { Id = "iu2-3", Type = "molotov", FromX = 562, FromY = 352, ToX = 445, ToY = 185, Color = "#facc15", Label = "一箱/死點火" },
                             new() { Id = "iu2-4", Type = "flash", FromX = 485, FromY = 385, ToX = 540, ToY = 265, Color = "#a855f7", Label = "過牆瞬爆閃" },
                             new() { Id = "iu2-5", Type = "c4", FromX = 485, FromY = 225, ToX = 485, ToY = 225, Color = "#ef4444", Label = "B包點", HasTrajectory = false }
                         },
                         Drawings = new()
                         {
-                            new() { Id = "id2-1", Type = "arrow", Color = "#facc15", Width = 3.5, Points = new() { new() { X = 535, Y = 340 }, new() { X = 495, Y = 245 } } }
+                            new() { Id = "id2-1", Type = "arrow", Color = "#facc15", Width = 3.5, Points = new() { new() { X = 562, Y = 352 }, new() { X = 510, Y = 245 } } }
                         }
                     }
                 }
@@ -526,20 +526,44 @@ public class TacticStore
                         {
                             new() { Id = "ap1-1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "1", X = 562, Y = 410, Angle = 90 },
                             new() { Id = "ap1-2", Side = "CT", Slot = 2, Color = "#facc15", Label = "2", X = 755, Y = 290, Angle = 95 },
-                            new() { Id = "ap1-3", Side = "CT", Slot = 3, Color = "#22c55e", Label = "3", X = 640, Y = 335, Angle = 75 },
+                            new() { Id = "ap1-3", Side = "CT", Slot = 3, Color = "#22c55e", Label = "3", X = 648, Y = 365, Angle = 75 },
                             new() { Id = "ap1-4", Side = "CT", Slot = 4, Color = "#a855f7", Label = "4", X = 395, Y = 580, Angle = 5 },
-                            new() { Id = "ap1-5", Side = "CT", Slot = 5, Color = "#f97316", Label = "5", X = 315, Y = 490, Angle = 115 }
+                            new() { Id = "ap1-5", Side = "CT", Slot = 5, Color = "#f97316", Label = "5", X = 355, Y = 485, Angle = 115 }
                         },
                         Utilities = new()
                         {
                             new() { Id = "au1-1", Type = "he", FromX = 395, FromY = 580, ToX = 560, ToY = 580, Color = "#a855f7", Label = "水下反清雷" },
                             new() { Id = "au1-2", Type = "molotov", FromX = 755, FromY = 290, ToX = 815, ToY = 440, Color = "#facc15", Label = "A大拖延火" },
-                            new() { Id = "au1-3", Type = "smoke", FromX = 315, FromY = 490, ToX = 240, ToY = 595, Color = "#f97316", Label = "B外單向煙" }
+                            new() { Id = "au1-3", Type = "smoke", FromX = 355, FromY = 485, ToX = 240, ToY = 595, Color = "#f97316", Label = "B外單向煙" }
                         },
                         Drawings = new()
                         {
                             new() { Id = "ad1-1", Type = "dashed", Color = "#38bdf8", Width = 2.5, Points = new() { new() { X = 562, Y = 410 }, new() { X = 562, Y = 555 } } },
-                            new() { Id = "ad1-2", Type = "dashed", Color = "#facc15", Width = 2.5, Points = new() { new() { X = 640, Y = 335 }, new() { X = 760, Y = 445 } } }
+                            new() { Id = "ad1-2", Type = "dashed", Color = "#facc15", Width = 2.5, Points = new() { new() { X = 648, Y = 365 }, new() { X = 760, Y = 445 } } }
+                        }
+                    },
+                    new TacticPhase
+                    {
+                        Id = "a-p2",
+                        Name = "2. B區遇襲與A區回防",
+                        Clock = "1:05",
+                        Description = "B點遭遇進攻，中路與A區高台經警家快速轉點包夾回防",
+                        Players = new()
+                        {
+                            new() { Id = "ap1-1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "1", X = 355, Y = 315, Angle = 120 },
+                            new() { Id = "ap1-2", Side = "CT", Slot = 2, Color = "#facc15", Label = "2", X = 740, Y = 260, Angle = 110 },
+                            new() { Id = "ap1-3", Side = "CT", Slot = 3, Color = "#22c55e", Label = "3", X = 465, Y = 275, Angle = 155 },
+                            new() { Id = "ap1-4", Side = "CT", Slot = 4, Color = "#a855f7", Label = "4", X = 395, Y = 540, Angle = -120 },
+                            new() { Id = "ap1-5", Side = "CT", Slot = 5, Color = "#f97316", Label = "5", X = 305, Y = 435, Angle = 85 }
+                        },
+                        Utilities = new()
+                        {
+                            new() { Id = "au2-1", Type = "flash", FromX = 395, FromY = 540, ToX = 335, ToY = 520, Color = "#a855f7", Label = "小黑屋反清閃" },
+                            new() { Id = "au2-2", Type = "smoke", FromX = 305, FromY = 435, ToX = 255, ToY = 575, Color = "#f97316", Label = "B外續煙" }
+                        },
+                        Drawings = new()
+                        {
+                            new() { Id = "ad2-1", Type = "dashed", Color = "#38bdf8", Width = 2.5, Points = new() { new() { X = 355, Y = 315 }, new() { X = 335, Y = 455 } } }
                         }
                     }
                 }
@@ -577,15 +601,15 @@ public class TacticStore
                         Players = new()
                         {
                             new() { Id = "dp1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 560, Y = 400, Angle = -25 },
-                            new() { Id = "dp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 505, Y = 450, Angle = -55 },
-                            new() { Id = "dp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 490, Y = 510, Angle = -75 },
+                            new() { Id = "dp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 472, Y = 455, Angle = -55 },
+                            new() { Id = "dp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 468, Y = 515, Angle = -75 },
                             new() { Id = "dp1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 455, Y = 530, Angle = -90 },
                             new() { Id = "dp1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 770, Y = 565, Angle = -65 },
                             new() { Id = "dp1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 795, Y = 165, Angle = 145 }
                         },
                         Utilities = new()
                         {
-                            new() { Id = "du1-1", Type = "smoke", FromX = 490, FromY = 510, ToX = 478, ToY = 400, Color = "#a855f7", Label = "XBOX煙" },
+                            new() { Id = "du1-1", Type = "smoke", FromX = 468, FromY = 515, ToX = 478, ToY = 400, Color = "#a855f7", Label = "XBOX煙" },
                             new() { Id = "du1-2", Type = "flash", FromX = 560, FromY = 400, ToX = 635, ToY = 300, Color = "#facc15", Label = "A小瞬爆閃" },
                             new() { Id = "du1-3", Type = "smoke", FromX = 630, FromY = 355, ToX = 610, ToY = 230, Color = "#22c55e", Label = "警家過點煙" }
                         },
@@ -593,6 +617,32 @@ public class TacticStore
                         {
                             new() { Id = "dd1-1", Type = "arrow", Color = "#facc15", Width = 3.5, Points = new() { new() { X = 560, Y = 400 }, new() { X = 635, Y = 335 }, new() { X = 755, Y = 195 } } },
                             new() { Id = "dd1-2", Type = "arrow", Color = "#f97316", Width = 3, Points = new() { new() { X = 770, Y = 565 }, new() { X = 860, Y = 355 } } }
+                        }
+                    },
+                    new TacticPhase
+                    {
+                        Id = "d-p2",
+                        Name = "2. 雙閃上A小同步A大夾擊",
+                        Clock = "0:52",
+                        Description = "A小三人配合瞬爆閃清斜坡下包，A大與中門同步包夾警家",
+                        Players = new()
+                        {
+                            new() { Id = "dp1-1", Side = "T", Slot = 1, Color = "#facc15", Label = "1", X = 745, Y = 215, Angle = -25 },
+                            new() { Id = "dp1-2", Side = "T", Slot = 2, Color = "#a855f7", Label = "2", X = 635, Y = 305, Angle = -65 },
+                            new() { Id = "dp1-3", Side = "T", Slot = 3, Color = "#22c55e", Label = "3", X = 635, Y = 365, Angle = -85 },
+                            new() { Id = "dp1-4", Side = "T", Slot = 4, Color = "#38bdf8", Label = "4", X = 460, Y = 355, Angle = -85 },
+                            new() { Id = "dp1-5", Side = "T", Slot = 5, Color = "#f97316", Label = "5", X = 860, Y = 340, Angle = -95 },
+                            new() { Id = "dp1-c1", Side = "CT", Slot = 1, Color = "#38bdf8", Label = "CT", X = 790, Y = 125, Angle = 135 }
+                        },
+                        Utilities = new()
+                        {
+                            new() { Id = "du2-1", Type = "flash", FromX = 635, FromY = 305, ToX = 740, ToY = 225, Color = "#a855f7", Label = "A點進攻閃" },
+                            new() { Id = "du2-2", Type = "smoke", FromX = 635, FromY = 365, ToX = 610, ToY = 225, Color = "#22c55e", Label = "警家封煙" },
+                            new() { Id = "du2-3", Type = "c4", FromX = 785, FromY = 175, ToX = 785, ToY = 175, Color = "#ef4444", Label = "A包點", HasTrajectory = false }
+                        },
+                        Drawings = new()
+                        {
+                            new() { Id = "dd2-1", Type = "arrow", Color = "#facc15", Width = 3.5, Points = new() { new() { X = 745, Y = 215 }, new() { X = 785, Y = 175 } } }
                         }
                     }
                 }

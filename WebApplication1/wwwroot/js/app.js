@@ -28,6 +28,8 @@
 
   const USE_LOCAL_STORAGE = !!window.TACBOARD_STATIC || window.location.protocol === 'file:';
   const STORAGE_KEY_TACTICS = 'tacboard_cs2_tactics_v1';
+  const STORAGE_KEY_SEED_REV = 'tacboard_cs2_seed_rev';
+  const CURRENT_SEED_REV = '2';
 
   // ===== API =====
   const remoteApi = {
@@ -98,14 +100,24 @@
       if (raw === null) {
         const seeds = window.createSeedTactics ? window.createSeedTactics() : [];
         this._writeAll(seeds);
+        localStorage.setItem(STORAGE_KEY_SEED_REV, CURRENT_SEED_REV);
         return this._clone(seeds);
       }
       try {
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        let items = Array.isArray(parsed) ? parsed : [];
+        if (localStorage.getItem(STORAGE_KEY_SEED_REV) !== CURRENT_SEED_REV && window.createSeedTactics) {
+          const freshSeeds = window.createSeedTactics();
+          const seedMap = new Map(freshSeeds.map(s => [s.id, s]));
+          items = items.map(t => seedMap.has(t.id) ? this._clone(seedMap.get(t.id)) : t);
+          this._writeAll(items);
+          localStorage.setItem(STORAGE_KEY_SEED_REV, CURRENT_SEED_REV);
+        }
+        return items;
       } catch {
         const seeds = window.createSeedTactics ? window.createSeedTactics() : [];
         this._writeAll(seeds);
+        localStorage.setItem(STORAGE_KEY_SEED_REV, CURRENT_SEED_REV);
         return this._clone(seeds);
       }
     },
@@ -366,9 +378,11 @@
         if (playing && typeof phaseIdx === 'number') {
           highlightPhaseTab(phaseIdx);
         } else {
+          updatePlaybackTabProgress(0, 0);
           highlightPhaseTab(state.activePhaseIndex);
         }
-      }
+      },
+      onPlaybackProgress: (phaseIdx, progress) => updatePlaybackTabProgress(phaseIdx, progress)
     });
 
     buildMapPills();
@@ -570,7 +584,10 @@
   function syncBoardToPhase() {
     if (!state.activeTactic) return;
     const phase = state.activeTactic.phases[state.activePhaseIndex];
-    state.board.setPhase(phase);
+    const prevPhase = state.activePhaseIndex > 0
+      ? state.activeTactic.phases[state.activePhaseIndex - 1]
+      : null;
+    state.board.setPhase(phase, prevPhase);
     $('phaseDescInput').value = phase.description || '';
     $('phaseClockInput').value = phase.clock || '1:45';
   }
@@ -630,6 +647,20 @@
   function highlightPhaseTab(idx) {
     document.querySelectorAll('.phase-tab').forEach(el => {
       el.classList.toggle('active', Number(el.dataset.idx) === idx);
+    });
+  }
+
+  function updatePlaybackTabProgress(phaseIdx, progress) {
+    const playing = !!state.board?.playback?.active && progress > 0;
+    const pct = `${Math.round(Math.max(0, Math.min(1, progress)) * 100)}%`;
+    document.querySelectorAll('.phase-tab').forEach(el => {
+      const isMatch = playing && Number(el.dataset.idx) === phaseIdx;
+      el.classList.toggle('is-playing-phase', isMatch);
+      if (isMatch) {
+        el.style.setProperty('--pb-progress', pct);
+      } else {
+        el.style.removeProperty('--pb-progress');
+      }
     });
   }
 
@@ -791,6 +822,8 @@
 
     if (sel.kind === 'player') {
       const p = sel.obj;
+      const canEditRoute = state.board.hasPrevMatchForSelected();
+      const wpCount = Array.isArray(p.waypoints) ? p.waypoints.length : 0;
       box.innerHTML = `
         <div class="insp-row">
           <span class="insp-tag">PLAYER · ${p.side}</span>
@@ -799,11 +832,22 @@
         <div class="insp-grid">
           <label>代號<input id="inspLabel" type="text" value="${escapeHtml(p.label)}" /></label>
           <label>視角 (${p.angle}°)<input id="inspAngle" type="range" min="-180" max="180" value="${p.angle}" /></label>
+          ${canEditRoute ? `
+            <div class="insp-wp-row">
+              <button class="btn-xs-subtle" id="inspAddWpBtn" type="button">+ 路徑途經點</button>
+              ${wpCount > 0 ? `<button class="btn-xs-danger" id="inspClearWpBtn" type="button">重設路徑 (${wpCount})</button>` : ''}
+            </div>
+            ${wpCount > 0 ? '<div class="insp-wp-hint">拖曳菱形點微調路線 · 雙擊移除</div>' : ''}
+          ` : ''}
         </div>
       `;
       $('inspLabel').addEventListener('input', (e) => { p.label = e.target.value.slice(0, 6); markDirty(); state.board.render(); });
       $('inspAngle').addEventListener('input', (e) => { p.angle = Number(e.target.value); markDirty(); state.board.render(); });
       $('inspDeleteBtn').addEventListener('click', () => state.board.deleteSelected());
+      if (canEditRoute) {
+        $('inspAddWpBtn')?.addEventListener('click', () => state.board.addWaypointForSelected());
+        $('inspClearWpBtn')?.addEventListener('click', () => state.board.clearWaypointsForSelected());
+      }
     } else if (sel.kind === 'utility') {
       const u = sel.obj;
       box.innerHTML = `
@@ -1178,12 +1222,14 @@
       pushUndo();
       const prev = state.activeTactic.phases[state.activePhaseIndex];
       const nextNum = state.activeTactic.phases.length + 1;
+      const clonedPlayers = prev ? JSON.parse(JSON.stringify(prev.players)) : [];
+      clonedPlayers.forEach(p => { delete p.waypoints; });
       const nextPhase = {
         id: `ph-${Math.random().toString(36).slice(2, 8)}`,
         name: `${nextNum}. 戰術推進`,
         clock: '0:35',
         description: '',
-        players: prev ? JSON.parse(JSON.stringify(prev.players)) : [],
+        players: clonedPlayers,
         utilities: [],
         drawings: []
       };

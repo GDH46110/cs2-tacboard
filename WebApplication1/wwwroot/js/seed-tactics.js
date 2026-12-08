@@ -33,7 +33,7 @@
             players: [
               { id: 'mp1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 685, y: 645, angle: -175, showFov: true },
               { id: 'mp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 770, y: 635, angle: -155, showFov: true },
-              { id: 'mp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 755, y: 680, angle: -160, showFov: true },
+              { id: 'mp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 745, y: 650, angle: -160, showFov: true },
               { id: 'mp1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 740, y: 765, angle: 180, showFov: true },
               { id: 'mp1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 695, y: 455, angle: 175, showFov: true },
               { id: 'mp1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 495, y: 750, angle: -10, showFov: true },
@@ -128,7 +128,7 @@
               { id: 'cp1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 540, y: 540, angle: 175, showFov: true },
               { id: 'cp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 605, y: 545, angle: 180, showFov: true },
               { id: 'cp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 485, y: 365, angle: -105, showFov: true },
-              { id: 'cp1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 505, y: 415, angle: -95, showFov: true },
+              { id: 'cp1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 475, y: 400, angle: -95, showFov: true },
               { id: 'cp1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 560, y: 295, angle: -135, showFov: true },
               { id: 'cp1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 300, y: 520, angle: 0, showFov: true },
               { id: 'cp1-c2', side: 'CT', slot: 2, color: '#38bdf8', label: 'CT', x: 415, y: 235, angle: 75, showFov: true }
@@ -148,12 +148,12 @@
             clock: '0:48',
             description: '公路推進配合A大與鐵門同步爆閃，包夾叉車與紅箱',
             players: [
-              { id: 'cp1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 395, y: 365, angle: -115, showFov: true },
-              { id: 'cp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 425, y: 450, angle: -105, showFov: true },
+              { id: 'cp1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 328, y: 360, angle: -115, showFov: true },
+              { id: 'cp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 328, y: 455, angle: -105, showFov: true },
               { id: 'cp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 455, y: 275, angle: -170, showFov: true },
               { id: 'cp1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 475, y: 325, angle: -160, showFov: true },
               { id: 'cp1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 495, y: 200, angle: 180, showFov: true },
-              { id: 'cp1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 235, y: 390, angle: -45, showFov: true },
+              { id: 'cp1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 192, y: 395, angle: -45, showFov: true },
               { id: 'cp1-c2', side: 'CT', slot: 2, color: '#38bdf8', label: 'CT', x: 310, y: 210, angle: 45, showFov: true }
             ],
             utilities: [
@@ -163,7 +163,7 @@
               { id: 'cu2-4', type: 'c4', fromX: 315, fromY: 275, toX: 315, toY: 275, color: '#ef4444', label: 'A包點(預設)', hasTrajectory: false }
             ],
             drawings: [
-              { id: 'cd2-1', type: 'arrow', color: '#facc15', width: 3.5, points: [{ x: 395, y: 365 }, { x: 355, y: 290 }], text: '' },
+              { id: 'cd2-1', type: 'arrow', color: '#facc15', width: 3.5, points: [{ x: 328, y: 360 }, { x: 355, y: 290 }], text: '' },
               { id: 'cd2-2', type: 'arrow', color: '#22c55e', width: 3.5, points: [{ x: 455, y: 275 }, { x: 345, y: 275 }], text: '' },
               { id: 'cd2-3', type: 'arrow', color: '#f97316', width: 3, points: [{ x: 495, y: 200 }, { x: 365, y: 210 }], text: '' }
             ]
@@ -202,7 +202,7 @@
               { id: 'ip1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 442, y: 625, angle: -85, showFov: true },
               { id: 'ip1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 390, y: 610, angle: -65, showFov: true },
               { id: 'ip1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 545, y: 660, angle: -5, showFov: true },
-              { id: 'ip1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 540, y: 335, angle: 120, showFov: true }
+              { id: 'ip1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 565, y: 335, angle: 120, showFov: true }
             ],
             utilities: [
               { id: 'iu1-1', type: 'he', fromX: 438, fromY: 575, toX: 472, toY: 410, color: '#a855f7', label: '車位雷', hasTrajectory: true },
@@ -218,22 +218,22 @@
             clock: '0:48',
             description: '警家煙、棺材煙同步落地，一箱火＋過牆閃進點下包',
             players: [
-              { id: 'ip1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 535, y: 340, angle: -105, showFov: true },
+              { id: 'ip1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 562, y: 352, angle: -105, showFov: true },
               { id: 'ip1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 485, y: 385, angle: -80, showFov: true },
               { id: 'ip1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 520, y: 380, angle: -95, showFov: true },
               { id: 'ip1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 468, y: 430, angle: -75, showFov: true },
               { id: 'ip1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 635, y: 665, angle: -15, showFov: true },
-              { id: 'ip1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 535, y: 165, angle: 115, showFov: true }
+              { id: 'ip1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 572, y: 138, angle: 115, showFov: true }
             ],
             utilities: [
               { id: 'iu2-1', type: 'smoke', fromX: 520, fromY: 380, toX: 615, toY: 220, color: '#22c55e', label: '警家煙 (CT)', hasTrajectory: true },
               { id: 'iu2-2', type: 'smoke', fromX: 485, fromY: 385, toX: 565, toY: 140, color: '#a855f7', label: '棺材煙 (Coffins)', hasTrajectory: true },
-              { id: 'iu2-3', type: 'molotov', fromX: 535, fromY: 340, toX: 445, toY: 185, color: '#facc15', label: '一箱/死點火', hasTrajectory: true },
+              { id: 'iu2-3', type: 'molotov', fromX: 562, fromY: 352, toX: 445, toY: 185, color: '#facc15', label: '一箱/死點火', hasTrajectory: true },
               { id: 'iu2-4', type: 'flash', fromX: 485, fromY: 385, toX: 540, toY: 265, color: '#a855f7', label: '過牆瞬爆閃', hasTrajectory: true },
               { id: 'iu2-5', type: 'c4', fromX: 485, fromY: 225, toX: 485, toY: 225, color: '#ef4444', label: 'B包點', hasTrajectory: false }
             ],
             drawings: [
-              { id: 'id2-1', type: 'arrow', color: '#facc15', width: 3.5, points: [{ x: 535, y: 340 }, { x: 495, y: 245 }], text: '' }
+              { id: 'id2-1', type: 'arrow', color: '#facc15', width: 3.5, points: [{ x: 562, y: 352 }, { x: 510, y: 245 }], text: '' }
             ]
           }
         ]
@@ -267,18 +267,38 @@
             players: [
               { id: 'ap1-1', side: 'CT', slot: 1, color: '#38bdf8', label: '1', x: 562, y: 410, angle: 90, showFov: true },
               { id: 'ap1-2', side: 'CT', slot: 2, color: '#facc15', label: '2', x: 755, y: 290, angle: 95, showFov: true },
-              { id: 'ap1-3', side: 'CT', slot: 3, color: '#22c55e', label: '3', x: 640, y: 335, angle: 75, showFov: true },
+              { id: 'ap1-3', side: 'CT', slot: 3, color: '#22c55e', label: '3', x: 648, y: 365, angle: 75, showFov: true },
               { id: 'ap1-4', side: 'CT', slot: 4, color: '#a855f7', label: '4', x: 395, y: 580, angle: 5, showFov: true },
-              { id: 'ap1-5', side: 'CT', slot: 5, color: '#f97316', label: '5', x: 315, y: 490, angle: 115, showFov: true }
+              { id: 'ap1-5', side: 'CT', slot: 5, color: '#f97316', label: '5', x: 355, y: 485, angle: 115, showFov: true }
             ],
             utilities: [
               { id: 'au1-1', type: 'he', fromX: 395, fromY: 580, toX: 560, toY: 580, color: '#a855f7', label: '水下反清雷', hasTrajectory: true },
               { id: 'au1-2', type: 'molotov', fromX: 755, fromY: 290, toX: 815, toY: 440, color: '#facc15', label: 'A大拖延火', hasTrajectory: true },
-              { id: 'au1-3', type: 'smoke', fromX: 315, fromY: 490, toX: 240, toY: 595, color: '#f97316', label: 'B外單向煙', hasTrajectory: true }
+              { id: 'au1-3', type: 'smoke', fromX: 355, fromY: 485, toX: 240, toY: 595, color: '#f97316', label: 'B外單向煙', hasTrajectory: true }
             ],
             drawings: [
               { id: 'ad1-1', type: 'dashed', color: '#38bdf8', width: 2.5, points: [{ x: 562, y: 410 }, { x: 562, y: 555 }], text: '' },
-              { id: 'ad1-2', type: 'dashed', color: '#facc15', width: 2.5, points: [{ x: 640, y: 335 }, { x: 760, y: 445 }], text: '' }
+              { id: 'ad1-2', type: 'dashed', color: '#facc15', width: 2.5, points: [{ x: 648, y: 365 }, { x: 760, y: 445 }], text: '' }
+            ]
+          },
+          {
+            id: 'a-p2',
+            name: '2. B區遇襲與A區回防',
+            clock: '1:05',
+            description: 'B點遭遇進攻，中路與A區高台經警家快速轉點包夾回防',
+            players: [
+              { id: 'ap1-1', side: 'CT', slot: 1, color: '#38bdf8', label: '1', x: 355, y: 315, angle: 120, showFov: true },
+              { id: 'ap1-2', side: 'CT', slot: 2, color: '#facc15', label: '2', x: 740, y: 260, angle: 110, showFov: true },
+              { id: 'ap1-3', side: 'CT', slot: 3, color: '#22c55e', label: '3', x: 465, y: 275, angle: 155, showFov: true },
+              { id: 'ap1-4', side: 'CT', slot: 4, color: '#a855f7', label: '4', x: 395, y: 540, angle: -120, showFov: true },
+              { id: 'ap1-5', side: 'CT', slot: 5, color: '#f97316', label: '5', x: 305, y: 435, angle: 85, showFov: true }
+            ],
+            utilities: [
+              { id: 'au2-1', type: 'flash', fromX: 395, fromY: 540, toX: 335, toY: 520, color: '#a855f7', label: '小黑屋反清閃', hasTrajectory: true },
+              { id: 'au2-2', type: 'smoke', fromX: 305, fromY: 435, toX: 255, toY: 575, color: '#f97316', label: 'B外續煙', hasTrajectory: true }
+            ],
+            drawings: [
+              { id: 'ad2-1', type: 'dashed', color: '#38bdf8', width: 2.5, points: [{ x: 355, y: 315 }, { x: 335, y: 455 }], text: '' }
             ]
           }
         ]
@@ -311,20 +331,42 @@
             description: '封鎖中門狙擊，快速搶佔A小樓梯並雙閃進A',
             players: [
               { id: 'dp1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 560, y: 400, angle: -25, showFov: true },
-              { id: 'dp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 505, y: 450, angle: -55, showFov: true },
-              { id: 'dp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 490, y: 510, angle: -75, showFov: true },
+              { id: 'dp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 472, y: 455, angle: -55, showFov: true },
+              { id: 'dp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 468, y: 515, angle: -75, showFov: true },
               { id: 'dp1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 455, y: 530, angle: -90, showFov: true },
               { id: 'dp1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 770, y: 565, angle: -65, showFov: true },
               { id: 'dp1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 795, y: 165, angle: 145, showFov: true }
             ],
             utilities: [
-              { id: 'du1-1', type: 'smoke', fromX: 490, fromY: 510, toX: 478, toY: 400, color: '#a855f7', label: 'XBOX煙', hasTrajectory: true },
+              { id: 'du1-1', type: 'smoke', fromX: 468, fromY: 515, toX: 478, toY: 400, color: '#a855f7', label: 'XBOX煙', hasTrajectory: true },
               { id: 'du1-2', type: 'flash', fromX: 560, fromY: 400, toX: 635, toY: 300, color: '#facc15', label: 'A小瞬爆閃', hasTrajectory: true },
               { id: 'du1-3', type: 'smoke', fromX: 630, fromY: 355, toX: 610, toY: 230, color: '#22c55e', label: '警家過點煙', hasTrajectory: true }
             ],
             drawings: [
               { id: 'dd1-1', type: 'arrow', color: '#facc15', width: 3.5, points: [{ x: 560, y: 400 }, { x: 635, y: 335 }, { x: 755, y: 195 }], text: '' },
               { id: 'dd1-2', type: 'arrow', color: '#f97316', width: 3, points: [{ x: 770, y: 565 }, { x: 860, y: 355 }], text: '' }
+            ]
+          },
+          {
+            id: 'd-p2',
+            name: '2. 雙閃上A小同步A大夾擊',
+            clock: '0:52',
+            description: 'A小三人配合瞬爆閃清斜坡下包，A大與中門同步包夾警家',
+            players: [
+              { id: 'dp1-1', side: 'T', slot: 1, color: '#facc15', label: '1', x: 745, y: 215, angle: -25, showFov: true },
+              { id: 'dp1-2', side: 'T', slot: 2, color: '#a855f7', label: '2', x: 635, y: 305, angle: -65, showFov: true },
+              { id: 'dp1-3', side: 'T', slot: 3, color: '#22c55e', label: '3', x: 635, y: 365, angle: -85, showFov: true },
+              { id: 'dp1-4', side: 'T', slot: 4, color: '#38bdf8', label: '4', x: 460, y: 355, angle: -85, showFov: true },
+              { id: 'dp1-5', side: 'T', slot: 5, color: '#f97316', label: '5', x: 860, y: 340, angle: -95, showFov: true },
+              { id: 'dp1-c1', side: 'CT', slot: 1, color: '#38bdf8', label: 'CT', x: 790, y: 125, angle: 135, showFov: true }
+            ],
+            utilities: [
+              { id: 'du2-1', type: 'flash', fromX: 635, fromY: 305, toX: 740, toY: 225, color: '#a855f7', label: 'A點進攻閃', hasTrajectory: true },
+              { id: 'du2-2', type: 'smoke', fromX: 635, fromY: 365, toX: 610, toY: 225, color: '#22c55e', label: '警家封煙', hasTrajectory: true },
+              { id: 'du2-3', type: 'c4', fromX: 785, fromY: 175, toX: 785, toY: 175, color: '#ef4444', label: 'A包點', hasTrajectory: false }
+            ],
+            drawings: [
+              { id: 'dd2-1', type: 'arrow', color: '#facc15', width: 3.5, points: [{ x: 745, y: 215 }, { x: 785, y: 175 }], text: '' }
             ]
           }
         ]

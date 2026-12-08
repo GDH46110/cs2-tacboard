@@ -400,6 +400,8 @@ html, body {
 }
 
 .phase-tab {
+  position: relative;
+  overflow: hidden;
   height: 22px;
   padding: 0 8px;
   border-radius: var(--radius-xs);
@@ -420,6 +422,17 @@ html, body {
   border-bottom-color: var(--team);
   color: var(--text-1);
   font-weight: 600;
+}
+.phase-tab.is-playing-phase::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: var(--pb-progress, 0%);
+  background: var(--team);
+  pointer-events: none;
+  transition: width 0.06s linear;
 }
 .phase-clock {
   font-family: var(--font-mono);
@@ -857,6 +870,27 @@ html, body {
   cursor: pointer;
 }
 .btn-xs-danger:hover { background: rgba(224, 82, 82, 0.16); }
+
+.btn-xs-subtle {
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-1);
+  font-size: 11px;
+  cursor: pointer;
+}
+.btn-xs-subtle:hover { border-color: var(--team); color: var(--team); }
+.insp-wp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.insp-wp-hint {
+  font-size: 10px;
+  color: var(--text-3);
+}
 
 .insp-grid {
   display: flex;

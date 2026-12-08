@@ -18,6 +18,7 @@
     activeLineup: null,
     activeLineupMode: 'aim',
     customLineupImages: {},
+    editingRosterSlot: null,
     undoStack: [],
     redoStack: [],
     board: null
@@ -391,8 +392,10 @@
       const btn = document.createElement('button');
       btn.className = 'map-pill';
       btn.dataset.mapId = m.id;
-      btn.innerHTML = `<img class="map-ico" src="${m.icon}" alt="" onerror="this.style.display='none'" /><span>${m.name}</span>`;
+      btn.innerHTML = `<img class="map-ico" src="${m.icon}" alt="" onerror="this.style.display='none'" /><span class="mp-en">${m.name}</span><span class="mp-zh">${m.zhName}</span>`;
       btn.addEventListener('click', () => {
+        $('mapPickerPopover')?.classList.add('hidden');
+        $('btnMapPicker')?.classList.remove('open');
         if (!state.activeTactic) return;
         state.activeTactic.mapId = m.id;
         state.board.setMap(m.id);
@@ -421,7 +424,15 @@
     });
     const mapObj = CS2_MAPS[activeMap];
     if (mapObj) {
-      $('hudMapBadge').textContent = `${mapObj.name.toUpperCase()} · ${mapObj.zhName}`;
+      const hudBadge = $('hudMapBadge');
+      if (hudBadge) hudBadge.textContent = `${mapObj.name.toUpperCase()} · ${mapObj.zhName}`;
+      const topIcon = $('topMapIcon');
+      const topName = $('topMapName');
+      const topZh = $('topMapZh');
+      if (topIcon) topIcon.src = mapObj.icon;
+      if (topName) topName.textContent = mapObj.name.toUpperCase();
+      if (topZh) topZh.textContent = mapObj.zhName;
+
       const floorWrap = $('hudFloorSwitch');
       if (mapObj.lowerRadar) {
         floorWrap.classList.remove('hidden');
@@ -497,9 +508,9 @@
       card.innerHTML = `
         <div class="tactic-card-title">${escapeHtml(t.title)}</div>
         <div class="tactic-card-meta">
-          <span class="${t.side === 'CT' ? 'side-lbl-ct' : 'side-lbl-t'}">${t.side}</span>
+          <span class="side-tag ${sideCls}">${t.side}</span>
           <span>${mapObj.name}</span>
-          <span>${t.phases?.length || 1}P</span>
+          <span>${t.phases?.length || 1} 階段</span>
           <span>${escapeHtml(t.site || '')}</span>
           <div class="card-actions">
             <button class="mini-icon-btn" data-act="dup" title="複製">${dupSvg}</button>
@@ -534,6 +545,7 @@
     }
 
     state.activePhaseIndex = 0;
+    state.editingRosterSlot = null;
     state.undoStack = [];
     state.redoStack = [];
     updateHistoryButtons();
@@ -565,6 +577,7 @@
 
   function updateSideToggleUI() {
     const side = state.activeTactic?.side || 'T';
+    document.body.dataset.side = side;
     $('btnSideT').classList.toggle('active', side === 'T');
     $('btnSideCT').classList.toggle('active', side === 'CT');
   }
@@ -655,28 +668,92 @@
     const weapons = ['AK-47', 'M4A1-S', 'M4A4', 'AWP', 'Galil AR', 'FAMAS', 'MP9', 'MAC-10', 'SSG 08', 'Desert Eagle', 'USP-S / Glock'];
 
     state.activeTactic.roster.forEach((r) => {
-      const card = document.createElement('div');
-      card.className = 'roster-card';
-      card.innerHTML = `
-        <div class="roster-header">
-          <span class="roster-dot" style="background:${r.color}">${r.slot}</span>
-          <input class="roster-name-input" type="text" value="${escapeHtml(r.name)}" />
-          <select class="roster-role-sel">
-            ${roles.map(role => `<option value="${role}" ${r.role === role ? 'selected' : ''}>${role}</option>`).join('')}
-          </select>
-          <select class="roster-weapon-sel">
-            ${weapons.map(w => `<option value="${w}" ${r.weapon === w ? 'selected' : ''}>${w}</option>`).join('')}
-          </select>
+      const isEditing = state.editingRosterSlot === r.slot;
+      const row = document.createElement('div');
+      row.className = `roster-row ${isEditing ? 'is-editing' : ''}`;
+
+      const taskHtml = r.task && r.task.trim()
+        ? escapeHtml(r.task)
+        : '<span class="roster-task-empty">點擊設定任務</span>';
+
+      row.innerHTML = `
+        <div class="roster-summary" role="button" tabindex="0">
+          <div class="roster-summary-top">
+            <span class="roster-dot" style="background:${r.color}">${r.slot}</span>
+            <span class="roster-name">${escapeHtml(r.name || `P${r.slot}`)}</span>
+            <span class="roster-role">${escapeHtml(r.role || 'Rifler')}</span>
+            <span class="roster-weapon">${escapeHtml(r.weapon || '')}</span>
+          </div>
+          <div class="roster-task-preview">${taskHtml}</div>
         </div>
-        <input class="roster-task-input" type="text" placeholder="任務備註" value="${escapeHtml(r.task || '')}" />
+        ${isEditing ? `
+          <div class="roster-editor">
+            <div class="roster-editor-grid">
+              <input class="roster-name-input" type="text" placeholder="隊員名稱" value="${escapeHtml(r.name || '')}" />
+              <select class="roster-role-sel">
+                ${roles.map(role => `<option value="${role}" ${r.role === role ? 'selected' : ''}>${role}</option>`).join('')}
+              </select>
+              <select class="roster-weapon-sel">
+                ${weapons.map(w => `<option value="${w}" ${r.weapon === w ? 'selected' : ''}>${w}</option>`).join('')}
+              </select>
+            </div>
+            <div class="roster-editor-bottom">
+              <input class="roster-task-input" type="text" placeholder="任務備註..." value="${escapeHtml(r.task || '')}" />
+              <button class="roster-done-btn" type="button">完成</button>
+            </div>
+          </div>
+        ` : ''}
       `;
 
-      card.querySelector('.roster-name-input').addEventListener('input', (e) => { r.name = e.target.value; markDirty(); });
-      card.querySelector('.roster-role-sel').addEventListener('change', (e) => { r.role = e.target.value; markDirty(); });
-      card.querySelector('.roster-weapon-sel').addEventListener('change', (e) => { r.weapon = e.target.value; markDirty(); });
-      card.querySelector('.roster-task-input').addEventListener('input', (e) => { r.task = e.target.value; markDirty(); });
+      const summary = row.querySelector('.roster-summary');
+      summary.addEventListener('click', () => {
+        state.editingRosterSlot = isEditing ? null : r.slot;
+        renderRosterPanel();
+      });
+      summary.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          state.editingRosterSlot = isEditing ? null : r.slot;
+          renderRosterPanel();
+        }
+      });
 
-      wrap.appendChild(card);
+      if (isEditing) {
+        const nameEl = row.querySelector('.roster-name');
+        const roleEl = row.querySelector('.roster-role');
+        const weaponEl = row.querySelector('.roster-weapon');
+        const taskPreviewEl = row.querySelector('.roster-task-preview');
+
+        row.querySelector('.roster-name-input').addEventListener('input', (e) => {
+          r.name = e.target.value;
+          nameEl.textContent = r.name || `P${r.slot}`;
+          markDirty();
+        });
+        row.querySelector('.roster-role-sel').addEventListener('change', (e) => {
+          r.role = e.target.value;
+          roleEl.textContent = r.role;
+          markDirty();
+        });
+        row.querySelector('.roster-weapon-sel').addEventListener('change', (e) => {
+          r.weapon = e.target.value;
+          weaponEl.textContent = r.weapon;
+          markDirty();
+        });
+        row.querySelector('.roster-task-input').addEventListener('input', (e) => {
+          r.task = e.target.value;
+          taskPreviewEl.innerHTML = r.task && r.task.trim()
+            ? escapeHtml(r.task)
+            : '<span class="roster-task-empty">點擊設定任務</span>';
+          markDirty();
+        });
+        row.querySelector('.roster-done-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.editingRosterSlot = null;
+          renderRosterPanel();
+        });
+      }
+
+      wrap.appendChild(row);
     });
   }
 
@@ -687,10 +764,18 @@
     (ph.utilities || []).forEach(u => {
       if (counts[u.type] !== undefined) counts[u.type]++;
     });
-    $('cntSmoke').textContent = counts.smoke;
-    $('cntFlash').textContent = counts.flash;
-    $('cntMolotov').textContent = counts.molotov;
-    $('cntHe').textContent = counts.he;
+    const map = [
+      ['cntSmoke', counts.smoke],
+      ['cntFlash', counts.flash],
+      ['cntMolotov', counts.molotov],
+      ['cntHe', counts.he]
+    ];
+    map.forEach(([id, val]) => {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = val;
+      el.classList.toggle('has-count', val > 0);
+    });
   }
 
   function renderSelectionInspector(sel) {
@@ -837,26 +922,93 @@
 
   // ===== Event Wiring =====
   function bindUIEvents() {
-    // Playbook drawer toggle
-    $('btnTogglePlaybook').addEventListener('click', () => {
-      const ws = $('workspaceGrid');
-      const collapsed = ws.classList.toggle('playbook-collapsed');
-      $('btnTogglePlaybook').classList.toggle('active', !collapsed);
-      requestAnimationFrame(() => state.board.resize());
+    // Premier Map Veto Modal
+    const mapPickerBtn = $('btnMapPicker');
+    const mapPopover = $('mapPickerPopover');
+    const closeMapModal = () => {
+      mapPopover?.classList.add('hidden');
+      mapPickerBtn?.classList.remove('open');
+    };
+    if (mapPickerBtn && mapPopover) {
+      mapPickerBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = mapPopover.classList.toggle('hidden');
+        mapPickerBtn.classList.toggle('open', !isHidden);
+      });
+      $('btnCloseMapModal')?.addEventListener('click', closeMapModal);
+      mapPopover.addEventListener('click', (e) => {
+        if (e.target.id === 'mapPickerPopover') closeMapModal();
+      });
+    }
+
+    // Playbook Slide-Over Drawer
+    const pbDrawer = $('playbookDrawer');
+    const pbToggleBtn = $('btnTogglePlaybook');
+    const closePlaybookDrawer = () => {
+      pbDrawer?.classList.remove('is-open');
+      pbToggleBtn?.classList.remove('active');
+    };
+    pbToggleBtn?.addEventListener('click', () => {
+      const isOpen = pbDrawer?.classList.toggle('is-open');
+      pbToggleBtn.classList.toggle('active', !!isOpen);
+    });
+    $('btnClosePlaybook')?.addEventListener('click', closePlaybookDrawer);
+
+    // Bottom-Left 5-Player Broadcast HUD collapse toggle
+    $('btnToggleRosterHud')?.addEventListener('click', () => {
+      $('rosterHud')?.classList.toggle('is-collapsed');
     });
 
-    // Inspector tabs (3 tabs: roster | lineups | notes)
+    // Right Slide-Over Drawer (Lineups & Notes)
+    const rightDrawer = $('rightDrawer');
+    const btnOpenLineups = $('btnOpenLineups');
+    const btnOpenNotes = $('btnOpenNotes');
+    let currentRightTab = 'lineups';
+
+    const switchRightTab = (t) => {
+      currentRightTab = t;
+      document.querySelectorAll('.insp-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.itab === t));
+      $('itabRoster')?.classList.toggle('hidden', t !== 'roster');
+      $('itabLineups')?.classList.toggle('hidden', t !== 'lineups');
+      $('itabNotes')?.classList.toggle('hidden', t !== 'notes');
+      if (t === 'lineups' && !state.lineupFilters.showPins) {
+        setShowLineupPins(true);
+      }
+      const isOpen = rightDrawer?.classList.contains('is-open');
+      btnOpenLineups?.classList.toggle('active', !!isOpen && t === 'lineups');
+      btnOpenNotes?.classList.toggle('active', !!isOpen && t === 'notes');
+    };
+
+    const openRightDrawer = (t) => {
+      rightDrawer?.classList.add('is-open');
+      switchRightTab(t);
+    };
+
+    const closeRightDrawer = () => {
+      rightDrawer?.classList.remove('is-open');
+      btnOpenLineups?.classList.remove('active');
+      btnOpenNotes?.classList.remove('active');
+    };
+
+    btnOpenLineups?.addEventListener('click', () => {
+      if (rightDrawer?.classList.contains('is-open') && currentRightTab === 'lineups') {
+        closeRightDrawer();
+      } else {
+        openRightDrawer('lineups');
+      }
+    });
+    btnOpenNotes?.addEventListener('click', () => {
+      if (rightDrawer?.classList.contains('is-open') && currentRightTab === 'notes') {
+        closeRightDrawer();
+      } else {
+        openRightDrawer('notes');
+      }
+    });
+    $('btnCloseRightDrawer')?.addEventListener('click', closeRightDrawer);
+
     document.querySelectorAll('.insp-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const t = btn.dataset.itab;
-        document.querySelectorAll('.insp-tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        $('itabRoster').classList.toggle('hidden', t !== 'roster');
-        $('itabLineups').classList.toggle('hidden', t !== 'lineups');
-        $('itabNotes').classList.toggle('hidden', t !== 'notes');
-        if (t === 'lineups' && !state.lineupFilters.showPins) {
-          setShowLineupPins(true);
-        }
+        switchRightTab(btn.dataset.itab);
       });
     });
 
@@ -1155,8 +1307,29 @@
 
   function bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!$('lineupModal').classList.contains('hidden')) {
+          closeLineupModal();
+          return;
+        }
+        const mapPopover = $('mapPickerPopover');
+        if (mapPopover && !mapPopover.classList.contains('hidden')) {
+          mapPopover.classList.add('hidden');
+          $('btnMapPicker')?.classList.remove('open');
+          return;
+        }
+        const pbOpen = $('playbookDrawer')?.classList.contains('is-open');
+        const rtOpen = $('rightDrawer')?.classList.contains('is-open');
+        if (pbOpen || rtOpen) {
+          $('playbookDrawer')?.classList.remove('is-open');
+          $('btnTogglePlaybook')?.classList.remove('active');
+          $('rightDrawer')?.classList.remove('is-open');
+          $('btnOpenLineups')?.classList.remove('active');
+          $('btnOpenNotes')?.classList.remove('active');
+          return;
+        }
+      }
       if (!$('lineupModal').classList.contains('hidden')) {
-        if (e.key === 'Escape') { closeLineupModal(); return; }
         const order = ['pos', 'aim', 'res'];
         const cur = order.indexOf(state.activeLineupMode);
         if (cur >= 0 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
@@ -1280,7 +1453,7 @@
       const isHd = hasAnyPhoto(l);
       const badge = isHd
         ? '<span class="lr-hd-tag">1080P</span>'
-        : '<span class="lr-bili-tag">2026 B站</span>';
+        : '<span class="lr-bili-tag">影片</span>';
       const row = document.createElement('div');
       row.className = `lineup-row ${l.side === 'CT' ? 'is-ct' : 'is-t'}`;
       row.innerHTML = `

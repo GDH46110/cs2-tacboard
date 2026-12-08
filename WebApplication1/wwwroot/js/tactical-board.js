@@ -187,16 +187,20 @@ class TacticalBoard {
   }
 
   _baseScale() {
-    const pad = 28;
-    const availW = Math.max(100, (this.cssWidth || 600) - pad * 2);
-    const availH = Math.max(100, (this.cssHeight || 600) - pad * 2);
+    const padX = 56;
+    const padTop = 108;
+    const padBottom = 86;
+    const availW = Math.max(200, (this.cssWidth || 800) - padX * 2);
+    const availH = Math.max(200, (this.cssHeight || 600) - padTop - padBottom);
     return Math.min(availW, availH) / 1000;
   }
 
   _centerMap() {
+    const padTop = 108;
+    const padBottom = 86;
     const effScale = this._baseScale() * this.zoom;
     this.offsetX = (this.cssWidth - 1000 * effScale) / 2;
-    this.offsetY = (this.cssHeight - 1000 * effScale) / 2;
+    this.offsetY = padTop + ((this.cssHeight - padTop - padBottom) - 1000 * effScale) / 2;
   }
 
   worldToScreen(wx, wy) {
@@ -841,8 +845,19 @@ class TacticalBoard {
     const h = customSize || this.cssHeight || 600;
 
     ctx.save();
-    // Matte neutral carbon backdrop
-    ctx.fillStyle = '#0b0c0e';
+    // Atmospheric tactical table spotlight
+    const bgGrad = ctx.createRadialGradient(
+      w * 0.5,
+      h * 0.48,
+      Math.min(w, h) * 0.08,
+      w * 0.5,
+      h * 0.5,
+      Math.max(w, h) * 0.72
+    );
+    bgGrad.addColorStop(0, '#1a222c');
+    bgGrad.addColorStop(0.55, '#11161d');
+    bgGrad.addColorStop(1, '#090c10');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
     const effScale = customSize ? (customSize - 60) / 1000 : this._baseScale() * this.zoom;
@@ -889,25 +904,25 @@ class TacticalBoard {
     // Optional Export Header Bar
     if (exportMeta) {
       ctx.save();
-      ctx.fillStyle = '#121417';
+      ctx.fillStyle = '#181d25';
       ctx.fillRect(0, 0, w, 44);
-      ctx.strokeStyle = '#252931';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, 44);
       ctx.lineTo(w, 44);
       ctx.stroke();
 
-      ctx.fillStyle = exportMeta.side === 'T' ? '#de9b35' : '#5d9cec';
+      ctx.fillStyle = exportMeta.side === 'T' ? '#e5a93c' : '#64a6e8';
       ctx.font = '700 14px "JetBrains Mono", monospace';
       ctx.fillText(`${exportMeta.mapName.toUpperCase()} [${exportMeta.side}]`, 20, 27);
 
-      ctx.fillStyle = '#e8eaed';
+      ctx.fillStyle = '#eef2f6';
       ctx.font = '600 15px "Inter", "Noto Sans TC", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(`${exportMeta.title}  ·  ${exportMeta.phaseName} (${exportMeta.clock})`, w / 2, 27);
 
-      ctx.fillStyle = '#636b78';
+      ctx.fillStyle = '#647182';
       ctx.font = '600 11px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
       ctx.fillText('TACBOARD / CS2', w - 20, 27);
@@ -916,13 +931,13 @@ class TacticalBoard {
   }
 
   _drawRadarBackdrop(ctx) {
-    // Map square frame matching matte carbon void
-    ctx.fillStyle = '#0e1013';
+    // Map square frame matching CS2 steel-slate void
+    ctx.fillStyle = '#161b22';
     ctx.fillRect(0, 0, 1000, 1000);
 
     // Restrained neutral hairline grid
     if (this.layers.grid) {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
       ctx.lineWidth = 1;
       for (let i = 0; i <= 1000; i += 50) {
         ctx.beginPath();
@@ -939,9 +954,24 @@ class TacticalBoard {
       }
     }
 
-    ctx.strokeStyle = '#1f232a';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(0.75, 0.75, 998.5, 998.5);
+
+    // Crisp tactical corner brackets
+    const bLen = 26;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    // Top-Left
+    ctx.moveTo(1, bLen); ctx.lineTo(1, 1); ctx.lineTo(bLen, 1);
+    // Top-Right
+    ctx.moveTo(999 - bLen, 1); ctx.lineTo(999, 1); ctx.lineTo(999, bLen);
+    // Bottom-Left
+    ctx.moveTo(1, 999 - bLen); ctx.lineTo(1, 999); ctx.lineTo(bLen, 999);
+    // Bottom-Right
+    ctx.moveTo(999 - bLen, 999); ctx.lineTo(999, 999); ctx.lineTo(999, 999 - bLen);
+    ctx.stroke();
   }
 
   _drawOfficialRadar(ctx, map) {

@@ -29,7 +29,7 @@
   const USE_LOCAL_STORAGE = !!window.TACBOARD_STATIC || window.location.protocol === 'file:';
   const STORAGE_KEY_TACTICS = 'tacboard_cs2_tactics_v1';
   const STORAGE_KEY_SEED_REV = 'tacboard_cs2_seed_rev';
-  const CURRENT_SEED_REV = '2';
+  const CURRENT_SEED_REV = '3';
 
   // ===== API =====
   const remoteApi = {

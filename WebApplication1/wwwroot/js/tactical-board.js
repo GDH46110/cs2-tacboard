@@ -883,12 +883,17 @@ class TacticalBoard {
   _buildPlaybackPlans(phases) {
     const plans = [];
     for (let i = 0; i < phases.length; i++) {
+      const curr = phases[i];
       if (i === 0) {
-        plans.push({ duration: 2400, playerPaths: new Map() });
+        const utilTimings = new Map();
+        for (const u of (curr.utilities || [])) {
+          utilTimings.set(u.id, { startT: 0.08, endT: 0.72 });
+        }
+        plans.push({ duration: 2400, playerPaths: new Map(), utilTimings, moveEndT: 0.84 });
         continue;
       }
+
       const prev = phases[i - 1];
-      const curr = phases[i];
       const playerPaths = new Map();
       let maxDist = 0;
 
@@ -900,8 +905,43 @@ class TacticalBoard {
         if (poly.totalLen > maxDist) maxDist = poly.totalLen;
       }
 
-      const duration = Math.round(Math.max(2200, Math.min(4400, 1650 + maxDist * 4.2)));
-      plans.push({ duration, playerPaths });
+      const utilTimings = new Map();
+      let hasDelayedUtil = false;
+      const currPlayers = curr.players || [];
+
+      for (const u of (curr.utilities || [])) {
+        if (u.type === 'c4') {
+          utilTimings.set(u.id, { startT: 0.68, endT: 0.94 });
+          hasDelayedUtil = true;
+          continue;
+        }
+        if (!u.hasTrajectory) {
+          utilTimings.set(u.id, { startT: 0.0, endT: 0.25 });
+          continue;
+        }
+
+        // Match closest player at throw origin to see whether thrower had to walk here this phase
+        let closestPlayer = null;
+        let closestDist = 55;
+        for (const cp of currPlayers) {
+          const d = Math.hypot(cp.x - u.fromX, cp.y - u.fromY);
+          if (d <= closestDist) {
+            closestDist = d;
+            closestPlayer = cp;
+          }
+        }
+        const throwerDist = closestPlayer ? (playerPaths.get(closestPlayer.id)?.poly?.totalLen || 0) : 0;
+        if (throwerDist < 36) {
+          utilTimings.set(u.id, { startT: 0.14, endT: 0.78 });
+        } else {
+          utilTimings.set(u.id, { startT: 0.56, endT: 0.95 });
+          hasDelayedUtil = true;
+        }
+      }
+
+      const moveEndT = hasDelayedUtil ? 0.62 : 0.84;
+      const duration = Math.round(Math.max(2400, Math.min(4800, (hasDelayedUtil ? 2100 : 1700) + maxDist * 4.2)));
+      plans.push({ duration, playerPaths, utilTimings, moveEndT });
     }
     return plans;
   }
@@ -974,7 +1014,7 @@ class TacticalBoard {
 
   _getRenderPhaseData() {
     if (!this.playback.active) {
-      return { phase: this.phase, utilProgress: 1, trails: [] };
+      return { phase: this.phase, utilProgress: 1, utilTimingMap: null, phaseTime: 1, trails: [] };
     }
 
     const phases = this.playback.phases;
@@ -983,13 +1023,20 @@ class TacticalBoard {
 
     const curr = phases[idx];
     const prev = idx > 0 ? phases[idx - 1] : null;
+    const plan = this.playback.plans[idx];
 
     if (!prev) {
-      return { phase: curr, utilProgress: Math.min(1, t * 1.4), trails: [] };
+      return {
+        phase: curr,
+        utilProgress: Math.min(1, t * 1.4),
+        utilTimingMap: plan?.utilTimings || null,
+        phaseTime: t,
+        trails: []
+      };
     }
 
-    const plan = this.playback.plans[idx];
-    const moveT = Math.min(1, t / 0.86);
+    const moveEndT = plan?.moveEndT || 0.84;
+    const moveT = Math.min(1, t / moveEndT);
     const ease = moveT < 0.5 ? 2 * moveT * moveT : 1 - Math.pow(-2 * moveT + 2, 2) / 2;
     const trails = [];
 
@@ -1045,6 +1092,8 @@ class TacticalBoard {
         players: interpPlayers
       },
       utilProgress: Math.min(1, Math.max(0, (t - 0.12) / 0.68)),
+      utilTimingMap: plan?.utilTimings || null,
+      phaseTime: t,
       trails
     };
   }
@@ -1098,7 +1147,7 @@ class TacticalBoard {
     }
 
     // 4. Phase Objects (Drawings -> Trails/Preview -> Utilities -> Players)
-    const { phase, utilProgress, trails } = this._getRenderPhaseData();
+    const { phase, utilProgress, utilTimingMap, phaseTime, trails } = this._getRenderPhaseData();
     if (phase) {
       if (this.playback.active) {
         ctx.save();
@@ -1115,7 +1164,7 @@ class TacticalBoard {
         this._drawSelectedPlayerRoute(ctx);
       }
 
-      this._drawUtilities(ctx, phase.utilities || [], utilProgress);
+      this._drawUtilities(ctx, phase.utilities || [], utilProgress, utilTimingMap, phaseTime);
       this._drawPlayers(ctx, phase.players || []);
     }
 
@@ -1455,17 +1504,25 @@ class TacticalBoard {
     ctx.restore();
   }
 
-  _drawUtilities(ctx, utilities, progress = 1) {
+  _drawUtilities(ctx, utilities, progress = 1, utilTimingMap = null, phaseTime = 1) {
     for (const u of utilities) {
+      let uProg = progress;
+      if (utilTimingMap && utilTimingMap.has(u.id)) {
+        const { startT, endT } = utilTimingMap.get(u.id);
+        uProg = (phaseTime - startT) / Math.max(0.05, endT - startT);
+        if (uProg <= 0) continue;
+        uProg = Math.min(1, uProg);
+      }
+
       const isSelected = this.selected?.kind === 'utility' && this.selected.id === u.id;
       ctx.save();
 
       // Current projectile position during playback
-      const flyT = Math.min(1, progress * 1.35);
+      const flyT = Math.min(1, uProg * 1.35);
       const curX = u.hasTrajectory ? u.fromX + (u.toX - u.fromX) * flyT : u.toX;
       const curY = u.hasTrajectory ? u.fromY + (u.toY - u.fromY) * flyT : u.toY;
       const arcLift = (u.hasTrajectory && u.type !== 'c4' && flyT < 1) ? Math.sin(flyT * Math.PI) * 18 : 0;
-      const bloomT = u.hasTrajectory ? Math.max(0, Math.min(1, (progress - 0.55) / 0.45)) : Math.min(1, progress * 1.5);
+      const bloomT = u.hasTrajectory ? Math.max(0, Math.min(1, (uProg - 0.55) / 0.45)) : Math.min(1, uProg * 1.5);
 
       // 1. Trajectory line
       if (this.layers.trajectories && u.hasTrajectory && u.type !== 'c4') {
@@ -1563,8 +1620,12 @@ class TacticalBoard {
         }
         this._drawUtilBadge(ctx, x, y, 'HE', '#ef4444', '#ffffff', isSelected);
       } else if (u.type === 'c4') {
+        if (uProg < 1) {
+          ctx.globalAlpha = Math.min(1, uProg * 1.6);
+        }
+        const c4Radius = uProg < 1 ? (12 + 10 * uProg) : 22;
         ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.arc(x, y, c4Radius, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(239, 68, 68, 0.25)';
         ctx.fill();
         ctx.strokeStyle = '#ef4444';
